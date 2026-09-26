@@ -201,15 +201,14 @@ eigenes `let companies = {}` an, bevor sie `daten.js` einbindet.
 - `getCompanyCount(company, dateISO)` — nur die Zahl daraus; respektiert die
   aktiven ZA-Art- und Geschlechterfilter, liest dafür das globale `filters`,
   das es nur auf `map.html` gibt; **nicht** von der Startseite aufrufbar
-- `hoechststand(company)` / `hoechststandMitZeitpunkt(company)` — höchster Stand, den
+- `hoechststandMitZeitpunkt(company)` — höchster Stand, den
   ein Unternehmen zu irgendeinem Zeitpunkt *gleichzeitig* erreicht hat: Summe aller
   dann laufenden Zählungen über alle Arten hinweg, ungefiltert, an den `datumVon`-
   Zeitpunkten der eigenen Records gebildet (dieselbe halboffene Intervallprüfung wie
   `getCompanyCount`). Getrennt von `getCompanyCount`, weil diese Funktion auch ohne
   `filters` laufen muss (Startseite) und einen anderen Zweck hat (Maximum über alle
   Zeitpunkte statt Wert an einem Stichtag). Genutzt vom Beispielkarussell auf
-  `index.html` (`hoechststandMitZeitpunkt`). `hoechststand()` hat seit dem 3.8.2026
-  keinen Aufrufer mehr: die Übersichtskarte zeichnet alle Punkte gleich groß
+  `index.html`.
 - `radiusForCount(count)` / `RADIUS_STEPS` / `MIN_RADIUS` / `RADIUS_MAX` — marker radius
   is stepped: ≤0→4px, ≤10→5px, ≤50→8px, ≤100→11px, ≤250→15px, ≤500→19px, >500→24px.
   Auf `map.html` werden diese Werte zusätzlich mit `zoomFaktor()` multipliziert

@@ -72,8 +72,8 @@ function merc(lon, lat) {
    nicht mitbekommt, ist schlechter als eine, die eine Zehntelsekunde
    spaeter erscheint.
 
-   ALLE PUNKTE GLEICH GROSS. Die frueheren Leaflet-Radien nach
-   hoechststand() legten nahe, hier sei der Umfang der Zwangsarbeit
+   ALLE PUNKTE GLEICH GROSS. Die frueheren Leaflet-Radien nach dem
+   Hoechststand legten nahe, hier sei der Umfang der Zwangsarbeit
    abzulesen; das leistet erst die Hauptkarte mit Zeitregler und
    Legende. Die Vorschau zeigt die Verteilung der Betriebe im
    Stadtgebiet, sonst nichts. */

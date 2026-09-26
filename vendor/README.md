@@ -11,13 +11,13 @@ Anfragen mehr an fremde CDNs (unpkg.com, cdn.jsdelivr.net) auslöst.
   (nur die drei Dateien, die `leaflet.css` referenziert: `layers.png`,
   `layers-2x.png`, `marker-icon.png`)
 - Geholt am: 31.7.2026
-- Lizenz: BSD-2-Clause (siehe https://github.com/Leaflet/Leaflet/blob/main/LICENSE)
+- Lizenz: BSD-2-Clause (siehe https://github.com/Leaflet/Leaflet/blob/main/LICENSE), Text in `LICENSE`
 
 ## Chart.js 4.4.0
 
 - Quelle: `https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js`
 - Geholt am: 31.7.2026
-- Lizenz: MIT (siehe https://github.com/chartjs/Chart.js/blob/master/LICENSE.md)
+- Lizenz: MIT (siehe https://github.com/chartjs/Chart.js/blob/master/LICENSE.md), Text in `LICENSE.md`
 
 ## Aktualisieren
 

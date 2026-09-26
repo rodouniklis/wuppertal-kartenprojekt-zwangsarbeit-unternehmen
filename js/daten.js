@@ -161,18 +161,3 @@ function hoechststandMitZeitpunkt(company) {
   });
   return { max, zeitpunkt };
 }
-
-/* Nur der Hoechstwert, fuer die Kartenvorschau (Punktgroesse braucht kein
-   Datum). Bewusst eigenstaendig statt ueber getCompanyCount(): Letztere
-   liest das globale "filters", das nur auf der Hauptkarte existiert (Zeit-
-   regler, ZA-Art- und Geschlechtsfilter) und bleibt dort unangetastet, weil
-   die Karte daran haengt. hoechststand() rechnet ungefiltert ueber alle
-   Records und muss auch auf der Startseite laufen, wo es kein "filters"
-   gibt -- eine gemeinsame Funktion muesste sonst wissen, ob sie gerade mit
-   oder ohne Filter aufgerufen wird. Beide teilen sich dieselbe halboffene
-   Intervalllogik, aber unterschiedliche Eingaben (ein Zeitpunkt vs. alle
-   datumVon-Werte) und Zwecke (Stichtagswert vs. Maximum ueber alle
-   Zeitpunkte) rechtfertigen die Trennung. */
-function hoechststand(company) {
-  return hoechststandMitZeitpunkt(company).max;
-}
