@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Bitte zitieren Sie das Projekt mit diesen Angaben."
+type: dataset
+title: "Zwangsarbeit in Wuppertaler Unternehmen 1939–1945"
+abstract: >-
+  Interaktive Karte und Datensatz zu 431 Wuppertaler Unternehmen, die im
+  Zweiten Weltkrieg Zwangsarbeiterinnen und Zwangsarbeiter beschäftigten,
+  erschlossen aus dem Katalog bei Speer (2003).
+authors:
+  - family-names: Rodouniklis
+    given-names: Christos
+    affiliation: Bergische Universität Wuppertal
+license: CC-BY-4.0
+repository-code: "https://github.com/rodouc6/wuppertal-kartenprojekt-zwangsarbeit-unternehmen"
+url: "https://rodouc6.github.io/wuppertal-kartenprojekt-zwangsarbeit-unternehmen/"
+keywords:
+  - Zwangsarbeit
+  - Wuppertal
+  - Nationalsozialismus
+  - Zweiter Weltkrieg
+  - Unternehmensgeschichte
+  - historische Geodaten
+references:
+  - type: book
+    title: "Ausländer im „Arbeitseinsatz“ in Wuppertal. Zivile Arbeitskräfte, Zwangsarbeiter und Kriegsgefangene im Zweiten Weltkrieg"
+    authors:
+      - family-names: Speer
+        given-names: Florian
+    year: 2003
+    location:
+      name: Wuppertal
