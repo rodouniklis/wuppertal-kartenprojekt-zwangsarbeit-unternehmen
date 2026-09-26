@@ -51,6 +51,17 @@ class Waechter(unittest.TestCase):
         self.assertEqual(bd.main(["--trotzdem"]), 0)
         self.assertTrue(os.path.exists(bd.OUT_GEOJSON))
 
+    def test_unstimmige_daten_brechen_ab_und_schreiben_nichts(self):
+        echt = bd.pruefe_daten.pruefe
+        bd.pruefe_daten.pruefe = lambda *a, **k: ["Nr. 1: erfundener Verstoß"]
+        try:
+            self.assertEqual(bd.main([]), 1)
+        finally:
+            bd.pruefe_daten.pruefe = echt
+        self.assertEqual(bd.WAECHTER, [])
+        for pfad in (bd.OUT_GEOJSON, bd.OUT_META, bd.OUT_CSV):
+            self.assertFalse(os.path.exists(pfad), pfad)
+
     def test_normaler_lauf_byte_identisch(self):
         self.assertEqual(bd.main([]), 0)
         for name in ("unternehmen.geojson", "meta.json", "unternehmen.csv"):
