@@ -7,7 +7,7 @@
 **Ziel:** Die Website wird auf Telefonen bedienbar, ohne dass sich am
 Schreibtischlayout etwas ändert.
 
-**Spezifikation:** `docs/superpowers/specs/2026-08-01-mobile-darstellung-design.md` —
+**Spezifikation:** `docs/archiv/specs/2026-08-01-mobile-darstellung-design.md` —
 sie gilt für alle Entscheidungen. Bei Abweichung zwischen Plan und Spec gilt die Spec.
 
 ## Verbindliche Vorgaben

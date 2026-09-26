@@ -27,8 +27,7 @@ Die Meldungszeile verlässt das Panel und wird ein eigenes kleines Schild, das
 darüber schwebt. Die Pille behält Höhe (48px), Form und Inhalt: Abspielknopf,
 Regler, Datum, Umschalter. Das Schild erscheint nur im Stichtag-Modus.
 
-Verglichen wurden vier Varianten; der Vergleich ist unter
-<https://claude.ai/code/artifact/bfa03205-7713-4b0d-a3b2-cd7f09022579> nachvollziehbar.
+Verglichen wurden vier Varianten.
 Gegen ein zweizeiliges Panel entschied die Auftraggeberseite.
 
 ### Umsetzung

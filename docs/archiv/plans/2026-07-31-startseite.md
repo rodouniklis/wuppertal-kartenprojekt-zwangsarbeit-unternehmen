@@ -14,7 +14,7 @@ eigenes Skript, das nur die Vorschau und die Kennzahlen bedient.
 **Technik:** HTML, CSS, Vanilla JS, Leaflet 1.9.4. Keine Abhängigkeiten, keine
 Fremdaufrufe.
 
-**Spezifikation:** `docs/superpowers/specs/2026-07-31-startseite-design.md` — sie
+**Spezifikation:** `docs/archiv/specs/2026-07-31-startseite-design.md` — sie
 gilt für alle Werte, Texte und Farben. Bei Abweichung zwischen Plan und Spec gilt
 die Spec.
 

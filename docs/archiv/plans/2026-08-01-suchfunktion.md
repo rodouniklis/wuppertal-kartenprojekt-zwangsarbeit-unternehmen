@@ -7,7 +7,7 @@
 **Ziel:** Ein Feld im Kopf der Seitenleiste engt Liste und Karte auf Namen,
 Adressen, Orte, Stadtteile und Nummern ein.
 
-**Spezifikation:** `docs/superpowers/specs/2026-08-01-suchfunktion-design.md` —
+**Spezifikation:** `docs/archiv/specs/2026-08-01-suchfunktion-design.md` —
 sie gilt für alle Entscheidungen. Bei Abweichung zwischen Plan und Spec gilt
 die Spec.
 

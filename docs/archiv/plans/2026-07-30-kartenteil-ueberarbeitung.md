@@ -13,7 +13,7 @@
 - **Kein Build-Schritt, kein Paketmanager.** Neue JS-Dateien werden per `<script src="…">` vor den Seitenskripten eingebunden und exportieren globale Namen. Keine ES-Module, kein `import`/`export`.
 - **Alle Nutzertexte auf Deutsch**, mit korrekten Umlauten und ß.
 - **Lokaler Server erforderlich:** `python3 -m http.server 8080`, weil `fetch()` die GeoJSON lädt.
-- **Pfad zur Speer-PDF wird niemals fest verdrahtet** — immer als Argument. Die Scans liegen außerhalb des Repositorys unter `/home/christos/Dokumente/Studium/MASTER_BUW/1_SoSe 25/HS Industrialisierung Bergisches Land/Zwangsarbeit/Hausarbeit Erinnerung Zwangsarbeit/Kartierung Zwangsarbeit Wuppertal/Speer_Zwangsarbeit_Scans/Speer_Zwangsarbeit_Anhang_2003_ocred_pdf24_verkleinert.pdf`.
+- **Pfad zur Speer-PDF wird niemals fest verdrahtet** — immer als Argument. Die Scans liegen außerhalb des Repositorys unter `/pfad/zu/Speer_Zwangsarbeit_Anhang_2003_ocred.pdf`.
 - **`data/unternehmen.geojson` und `data/meta.json` werden nie von Hand bearbeitet** — sie sind Erzeugnisse von `scripts/build_data.py`.
 - **Alle Datenkorrekturen laufen über `data/korrekturen.json`**, niemals über direkte Änderungen an `mainZwangsarbeit.xlsx` oder `unternehmenGeocodiert.geojson`.
 - **Zielzahlen, die nach jedem Datenlauf gelten müssen:** 417 Unternehmen, 431 Standorte, Verortungsklassen 271 hausgenau / 146 straßengenau / 3 ungefähr / 11 ohne.
@@ -433,7 +433,7 @@ if __name__ == "__main__":
 
 ```bash
 python3 scripts/extract_speer_seiten.py \
-  "/home/christos/Dokumente/Studium/MASTER_BUW/1_SoSe 25/HS Industrialisierung Bergisches Land/Zwangsarbeit/Hausarbeit Erinnerung Zwangsarbeit/Kartierung Zwangsarbeit Wuppertal/Speer_Zwangsarbeit_Scans/Speer_Zwangsarbeit_Anhang_2003_ocred_pdf24_verkleinert.pdf"
+  "/pfad/zu/Speer_Zwangsarbeit_Anhang_2003_ocred.pdf"
 ```
 
 Erwartet: Buchseiten 508–623, `direkt gelesen: 383`, `eindeutig erschlossen: 36`, `nur als Spanne: 12`, `gesamt: 431`. Läuft das Skript in den Abbruch „Nr. 54 müsste auf S. 514 liegen", stimmt die Spaltengeometrie nicht — dann `SPALTEN_X` gegen `pdfinfo | grep "Page size"` prüfen.

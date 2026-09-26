@@ -223,7 +223,7 @@ eigenes `let companies = {}` an, bevor sie `daten.js` einbindet.
   ausgewertet in `recordGiltAm()` in `daten.js`. Im Stichtag-Modus zeichnet
   `markerGrundstil()` Betriebe ohne Meldung an diesem Tag blasser, und neben dem
   Datum steht, wie viele Betriebe gemeldet haben und wie viele davon mit Zahl.
-  Siehe `docs/superpowers/specs/2026-08-01-zaehlweise-stichtag-fortgeschrieben-design.md`
+  Siehe `docs/archiv/specs/2026-08-01-zaehlweise-stichtag-fortgeschrieben-design.md`
 
 **Initialization pipeline** (in `DOMContentLoaded`):
 `buildCompanies` → `buildMarkers` → `buildList` → `updateCounter` → `initTimeline` → `initFilters` → `buildLegend` → `handleDeepLink`
@@ -272,7 +272,7 @@ eigenes `let companies = {}` an, bevor sie `daten.js` einbindet.
   Schreibweisen vor, `adresseHeute` dagegen nur einmal (Nr. 156), sodass die
   Suche faktisch die **historischen** Adressen erschließt.
   Kein Entprellen — `applyFilters()` läuft in 10–14ms (gemessen 1.8.2026).
-  Siehe `docs/superpowers/specs/2026-08-01-suchfunktion-design.md`
+  Siehe `docs/archiv/specs/2026-08-01-suchfunktion-design.md`
 - `setzeFilterZurueck(auchSuche)` — leert die Filter; mit `false` bleibt der
   Suchbegriff stehen. Genutzt vom Knopf „Zurücksetzen" (mit `true`) und vom
   Knopf in der Leermeldung (mit `false`)
@@ -333,7 +333,7 @@ die `overflow: hidden` trägt). Daraus folgt dreierlei:
   Textur, nicht das Stadtgebiet als Ganzes. Wer wieder eine vollständige
   Übersicht will, braucht dafür eine eigene Fläche.
 
-Siehe `docs/superpowers/specs/2026-08-03-startseite-karte-hintergrund-handoff.md`
+Siehe `docs/archiv/specs/2026-08-03-startseite-karte-hintergrund-handoff.md`
 samt dem Abschnitt „Abweichungen bei der Umsetzung" (der Deckel
 `min(150%, 620px)` im Mobilblock).
 
@@ -371,7 +371,7 @@ Rasterfeld die Breite aller fünf Karten als Mindestbreite. Der Weiterlauf alle
 8 s endet beim ersten Eingriff (Wischen, Punkt, Maus darüber, Fokus hinein) und
 läuft nicht wieder an; bei `prefers-reduced-motion: reduce` gibt es ihn nicht.
 
-Siehe `docs/superpowers/specs/2026-08-03-startseite-uebersicht-design.md`.
+Siehe `docs/archiv/specs/2026-08-03-startseite-uebersicht-design.md`.
 
 ### Data: `data/unternehmen.geojson`
 

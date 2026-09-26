@@ -7,7 +7,7 @@
 **Ziel:** Am Zeitregler lässt sich wählen, ob die Karte nur zeigt, was für einen
 Stichtag überliefert ist, oder die bisherige Fortschreibung.
 
-**Spezifikation:** `docs/superpowers/specs/2026-08-01-zaehlweise-stichtag-fortgeschrieben-design.md`
+**Spezifikation:** `docs/archiv/specs/2026-08-01-zaehlweise-stichtag-fortgeschrieben-design.md`
 — sie gilt für alle Entscheidungen. Bei Abweichung zwischen Plan und Spec gilt
 die Spec.
 
@@ -146,7 +146,7 @@ PY
 
 ```javascript
 /* Zwei Lesarten derselben Daten -- siehe
-   docs/superpowers/specs/2026-08-01-zaehlweise-stichtag-fortgeschrieben-design.md
+   docs/archiv/specs/2026-08-01-zaehlweise-stichtag-fortgeschrieben-design.md
    "stichtag": nur, was fuer genau diesen Tag ueberliefert ist.
    "fortgeschrieben": jede Meldung gilt weiter, bis derselbe Betrieb dieselbe
    Art neu meldet -- die bisherige und weiterhin voreingestellte Lesart.

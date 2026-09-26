@@ -84,7 +84,7 @@ function buildCompanies(features) {
 
 // ---- Compute count for a company at a date (respects filters) ----
 /* Zwei Lesarten derselben Daten -- siehe
-   docs/superpowers/specs/2026-08-01-zaehlweise-stichtag-fortgeschrieben-design.md
+   docs/archiv/specs/2026-08-01-zaehlweise-stichtag-fortgeschrieben-design.md
    "stichtag": nur, was fuer genau diesen Tag ueberliefert ist.
    "fortgeschrieben": jede Meldung gilt weiter, bis derselbe Betrieb dieselbe
    Art neu meldet -- die bisherige und weiterhin voreingestellte Lesart.
