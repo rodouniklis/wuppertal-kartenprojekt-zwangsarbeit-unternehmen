@@ -8,7 +8,8 @@ Lizenz: CC BY 4.0 · Karte: https://rodouc6.github.io/wuppertal-kartenprojekt-zw
 ## Inhalt
 
 Der Datensatz verzeichnet 431 Wuppertaler Unternehmen an 445 Standorten, die
-im Zweiten Weltkrieg Zwangsarbeiterinnen und Zwangsarbeiter beschäftigten.
+Speer als Arbeitsstellen von Zwangsarbeiterinnen und Zwangsarbeitern im Zweiten
+Weltkrieg aufführt. Bei 24 von ihnen ist keine Meldung überliefert.
 Er enthält 1.734 Meldungen zu 47 Stichtagen zwischen Januar 1940 und Februar
 1945, davon 1.291 mit Zahlenangabe.
 
@@ -48,6 +49,13 @@ Meldungsfeldern, damit sie nicht verloren gehen.
 > Meldungsfelder. In `unternehmen.geojson` dagegen trägt **jeder** Standort
 > die vollständige Liste `records` — dort über Unternehmen (`nr`), nicht über
 > Punkte summieren.
+>
+> **Nicht alle Gemeldeten waren Zwangsarbeitende.** Die Meldungen nennen auch
+> dienstverpflichtete Deutsche (`zwangsarbeiterart` = `Deutsche`): 267 Zeilen,
+> zusammen rund die Hälfte aller Werte in `gesamt`. Dazu kommen Sammel- und
+> Negativangaben wie „Deutsche und Ausländer“ oder „keine Kriegsgefangene“.
+> Und eine Meldung gilt einem Stichtag; wer über mehrere Stichtage summiert,
+> zählt dieselben Menschen mehrfach.
 
 ## Spalten und ihre Bedeutung
 
@@ -61,12 +69,26 @@ Meldungsfeldern, damit sie nicht verloren gehen.
   „Ostarbeiter“ sind Kategorien der NS-Verwaltung.
 - `gesamt`, `maennlich`, `weiblich` sind leer, wo die Quelle keine Zahl nennt.
   Fünf Meldungen, bei denen männlich + weiblich die Gesamtzahl übersteigt,
-  stehen so im Druck und sind nicht berichtigt.
+  stehen so im Druck und sind nicht berichtigt. Einzelne Zahlen sind in der
+  Quelle als Mindestangaben gekennzeichnet („mind.“); diese Einschränkung
+  ist im Datensatz nicht eigens ausgewiesen.
 - `verortung` hat die Werte `hausgenau`, `strassengenau` (nur die Straße ist
   sicher), `ungefaehr` und `ohne` (keine Koordinate).
 - `laenge`, `breite` sind WGS 84, geokodiert über Nominatim
   (© OpenStreetMap-Mitwirkende).
 - `existiertHeute` ist eine eigene Recherche (`ja`, `nein`, `unbekannt`).
+
+## `korrekturen.json`
+
+Die Ausgangsdaten des Projekts werden nie direkt geändert; jede Berichtigung
+steht hier, je Unternehmensnummer: `feld` nennt die berichtigte Angabe (eine
+Spalte der Erfassungstabelle oder `geometrie`), `alt` den vorgefundenen und
+`neu` den berichtigten Wert, `grund` die Begründung. Einige Arten betreffen
+die Erfassung selbst: `zusatzzeile` legt eine übersehene Meldung an,
+`zeileEntfernen` entfernt eine Zeile, die keine Meldung ist, und
+`quellentextAnmerkung` hält einen Hinweis zum Katalogtext fest (etwa eine
+doppelt gedruckte Meldung). Wörtliche Zitate aus dem Katalog sind in den
+Begründungen durch „[Katalogzitat ausgelassen]“ ersetzt.
 
 ## Grenzen
 

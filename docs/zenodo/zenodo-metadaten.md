@@ -36,7 +36,8 @@ Diese Datei wird **nicht** hochgeladen. Sie hält fest, was in welches Feld geh�
 ## Description
 
 Der Datensatz verzeichnet 431 Wuppertaler Unternehmen an 445 Standorten, die
-im Zweiten Weltkrieg Zwangsarbeiterinnen und Zwangsarbeiter beschäftigten: 1.734
+Speer (2003) als Arbeitsstellen von Zwangsarbeiterinnen und Zwangsarbeitern im
+Zweiten Weltkrieg aufführt: 1.734
 Meldungen zu 47 Stichtagen zwischen Januar 1940 und Februar 1945, davon 1.291 mit
 Zahlenangabe, dazu Koordinaten mit ausgewiesener Genauigkeit und geprüfte
 Verweise auf GND, Wikidata, Wikipedia und das Pressearchiv PM20. Grundlage ist
@@ -45,7 +46,8 @@ strukturiert wurde. Die Katalogtexte selbst sind nicht enthalten. Die Datei
 LIESMICH.md beschreibt Aufbau, Spalten und Grenzen des Datensatzes.
 
 *English:* This dataset lists 431 companies in Wuppertal (Germany) at 445
-locations that employed forced labourers during the Second World War: 1,734
+locations that Speer (2003) records as workplaces of forced labourers during
+the Second World War: 1,734
 reports on 47 reporting dates between January 1940 and February 1945, 1,291 of
 them with a headcount, together with geocoordinates of stated precision and
 verified links to authority files. It is derived from the catalogue in Speer

@@ -52,6 +52,18 @@ class Bereinigen(unittest.TestCase):
         bz.korrekturen_ohne_speer(k)
         self.assertEqual(k, kv)
 
+    def test_zitate_in_begruendungen_werden_ausgelassen(self):
+        k = {"_hinweis": "intern, nennt quellen/mainZwangsarbeit.xlsx",
+             "163": [{"feld": "Datum", "alt": "x", "neu": "y",
+                      "grund": 'Der Quellentext lautet "45 russische Arbeiter sind zugesagt". Kurz "heute:" bleibt.'}],
+             "341": [{"feld": "Ort", "grund": "Speer warnt: 'Nicht identisch mit Fa. Wilhelm Quante!'."}]}
+        aus = bz.korrekturen_ohne_speer(k)
+        self.assertNotIn("zugesagt", aus["163"][0]["grund"])
+        self.assertIn(bz.ZITAT_ERSATZ, aus["163"][0]["grund"])
+        self.assertIn('"heute:"', aus["163"][0]["grund"])
+        self.assertNotIn("identisch", aus["341"][0]["grund"])
+        self.assertNotIn("quellen/", aus["_hinweis"])
+
     def test_korrekturen_ohne_speertext(self):
         k = {"_hinweis": "x",
              "297": [{"feld": "SpeerText", "neu": "Text"}],
@@ -62,29 +74,39 @@ class Bereinigen(unittest.TestCase):
         self.assertNotIn("297", aus)
         self.assertEqual([e["feld"] for e in aus["251"]], ["quellentextAnmerkung"])
         self.assertIn("74", aus)
-        self.assertEqual(aus["_hinweis"], "x")
+        self.assertEqual(aus["_hinweis"], bz.PAKET_HINWEIS)
 
 
 class Selbstpruefung(unittest.TestCase):
     def test_fenster_aus_speertext_und_ruestung(self):
         f = bz.speer_fenster(geo())
-        self.assertIn("RWWA 22-33-6, 13.8.1942, Ostarbeiter: 50", f)  # 40 Zeichen
-        self.assertIn("Fahrzeuge und Karosserien fuer", f)             # 30 Zeichen
-        self.assertFalse(any(x.startswith("Fahrzeugbau") for x in f))  # zu kurz
+        self.assertIn("rwwa 22-33-6, 13.8.1942, ostar", f)
+        self.assertIn("fahrzeuge und karosserien fuer", f)
+
+    def test_zitat_aus_zeilenmitte_wird_gefunden(self):
+        g = geo()
+        texte = {"korrekturen.json": ['Der Quellentext nennt "Ostarbeiter: 50 (49 M + 1 F) und weitere".']}
+        self.assertTrue(bz.speer_treffer(texte, bz.speer_fenster(g), bz.erlaubte_fenster(g)))
+
+    def test_zeilenumbruch_und_schreibweise_helfen_nicht(self):
+        g = geo()
+        g["features"][0]["properties"]["speerText"] += "\nNicht identisch mit Fa. Wilhelm Quante, Uellendahler Straße!"
+        texte = {"x.json": ["Speer warnt: nicht identisch mit Fa. Wilhelm  Quante, Uellendahler Strasse!"]}
+        self.assertTrue(bz.speer_treffer(texte, bz.speer_fenster(g), bz.erlaubte_fenster(g)))
 
     def test_bereinigtes_paket_ohne_treffer(self):
         g = geo()
         import json
-        texte = {"unternehmen.geojson": json.dumps(bz.geojson_ohne_speer(g), ensure_ascii=False)}
-        self.assertEqual(bz.speer_treffer(texte, bz.speer_fenster(g), bz.erlaubte_texte(g)), [])
+        texte = bz.texte_aus_objekt("unternehmen.geojson", bz.geojson_ohne_speer(g))
+        self.assertEqual(bz.speer_treffer(texte, bz.speer_fenster(g), bz.erlaubte_fenster(g)), [])
 
     def test_neues_feld_mit_speertext_wird_gefunden(self):
         g = geo()
         import json
         b = bz.geojson_ohne_speer(g)
         b["features"][0]["properties"]["anmerkung"] = SPEER
-        texte = {"unternehmen.geojson": json.dumps(b, ensure_ascii=False)}
-        treffer = bz.speer_treffer(texte, bz.speer_fenster(g), bz.erlaubte_texte(g))
+        texte = bz.texte_aus_objekt("unternehmen.geojson", b)
+        treffer = bz.speer_treffer(texte, bz.speer_fenster(g), bz.erlaubte_fenster(g))
         self.assertTrue(treffer)
         self.assertTrue(treffer[0].startswith("unternehmen.geojson: "))
 
@@ -93,21 +115,28 @@ class Selbstpruefung(unittest.TestCase):
         eigen = "[Die Meldung vom 31.8.1943 steht im Katalog zweimal. Sie wird hier einmal gezählt.]"
         g["features"][0]["properties"]["speerText"] += "\n" + eigen
         k = {"54": [{"feld": "quellentextAnmerkung", "neu": eigen}]}
-        texte = {"korrekturen.json": eigen}
-        self.assertEqual(bz.speer_treffer(texte, bz.speer_fenster(g), bz.erlaubte_texte(g, k)), [])
+        texte = {"korrekturen.json": [eigen]}
+        self.assertEqual(bz.speer_treffer(texte, bz.speer_fenster(g), bz.erlaubte_fenster(g, k)), [])
 
     def test_gepruefte_stelle_ist_erlaubt(self):
         g = geo()
-        stelle = next(iter(bz.GEPRUEFTE_STELLEN))
-        g["features"][0]["properties"]["speerText"] += "\n" + stelle + " und noch etwas mehr Text"
-        texte = {"korrekturen.json": "zitiert: " + stelle + " und noch etwas mehr Text"}
-        self.assertEqual(bz.speer_treffer(texte, bz.speer_fenster(g), bz.erlaubte_texte(g)), [])
+        stelle = "Dornap und Wuppertal-Elberfeld, In der Beek o.Nr."
+        g["features"][0]["properties"]["speerText"] += "\n" + stelle
+        texte = {"korrekturen.json": ["zitiert: " + stelle]}
+        self.assertTrue(bz.speer_treffer(texte, bz.speer_fenster(g), bz.erlaubte_fenster(g)))
+        alt = set(bz.GEPRUEFTE_STELLEN)
+        bz.GEPRUEFTE_STELLEN.add(stelle)
+        try:
+            self.assertEqual(bz.speer_treffer(texte, bz.speer_fenster(g), bz.erlaubte_fenster(g)), [])
+        finally:
+            bz.GEPRUEFTE_STELLEN.clear()
+            bz.GEPRUEFTE_STELLEN.update(alt)
 
     def test_katalogfelder_sind_erlaubt(self):
         g = geo()
         g["features"][0]["properties"]["name"] = "RWWA 22-33-6, 13.8.1942, Ostarbeiter: 50 (49 M + 1 F) und weitere Angaben"
-        texte = {"x.csv": g["features"][0]["properties"]["name"]}
-        self.assertEqual(bz.speer_treffer(texte, bz.speer_fenster(g), bz.erlaubte_texte(g)), [])
+        texte = {"x.csv": [g["features"][0]["properties"]["name"]]}
+        self.assertEqual(bz.speer_treffer(texte, bz.speer_fenster(g), bz.erlaubte_fenster(g)), [])
 
 
 import csv  # noqa: E402
@@ -164,6 +193,26 @@ class Paket(unittest.TestCase):
             f.write("alt")
         self.assertEqual(bz.baue("9.9", self.ziel, "2026-09-26"), 0)
         self.assertNotIn("altlast.txt", os.listdir(self.ziel))
+
+    def test_altes_paket_verschwindet_bei_abbruch(self):
+        os.makedirs(self.ziel)
+        with open(os.path.join(self.ziel, "unternehmen.csv"), "w") as f:
+            f.write("alt")
+        echt = bz.pruefe_daten.pruefe
+        bz.pruefe_daten.pruefe = lambda *a, **k: ["erfundener Verstoß"]
+        try:
+            self.assertEqual(bz.baue("9.9", self.ziel, "2026-09-26"), 1)
+        finally:
+            bz.pruefe_daten.pruefe = echt
+        self.assertFalse(os.path.exists(self.ziel))
+
+    def test_profil_ist_data_package(self):
+        self.assertEqual(bz.baue("9.9", self.ziel, "2026-09-26"), 0)
+        with open(os.path.join(self.ziel, "datapackage.json"), encoding="utf-8") as f:
+            dp = json.load(f)
+        self.assertEqual(dp["profile"], "data-package")
+        csvres = [r for r in dp["resources"] if r["path"] == "unternehmen.csv"][0]
+        self.assertEqual(csvres["profile"], "tabular-data-resource")
 
     def test_unstimmige_daten_kein_paket(self):
         echt = bz.pruefe_daten.pruefe

@@ -18,9 +18,11 @@ vorkommen -- ausser in den Katalogangaben, die ohnehin Tabellenfelder sind
 
 import argparse
 import copy
+import csv
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 from datetime import date
@@ -79,13 +81,24 @@ SPEER_FELDER = ("speerText", "ruestungsgueter")
 # offen lizenzierten Datensatz. Die CSV enthaelt das Feld ohnehin nicht.
 RECORD_FELDER_ENTFERNT = ("anm",)
 
-# Stellen, an denen eigener Text ein kurzes Katalogzitat enthaelt, von Hand
-# geprueft: Es handelt sich um Adressangaben, also Tatsachen.
-GEPRUEFTE_STELLEN = {
-    # korrekturen.json, Nr. 355, Feld "grund": zitiert die Adresse aus dem Katalog
-    "Dornap und Wuppertal-Elberfeld, In der B",
-    "heute: 42327 Wuppertal, Dornaper Str. 16",
-}
+# Von Hand gepruefte Textstuecke, die ein Fenster treffen duerfen, obwohl sie
+# nicht aus einem Tabellenfeld stammen. Derzeit keine: Die Zitate in den
+# Korrekturbegruendungen laesst korrekturen_ohne_speer() aus.
+GEPRUEFTE_STELLEN = set()
+
+# Wörtliche Zitate in den Begruendungen von korrekturen.json (in "..." oder
+# '...', ab 8 Zeichen) werden im Paket ersetzt. Kurze Angaben wie "heute:"
+# bleiben stehen.
+ZITAT_ERSATZ = "[Katalogzitat ausgelassen]"
+_ZITAT = re.compile(r'"[^"]{8,}"|\'[^\']{8,}\'')
+
+PAKET_HINWEIS = ("Berichtigungen an den Ausgangsdaten des Projekts, je Unternehmensnummer. "
+                 "feld nennt die berichtigte Angabe, alt den vorgefundenen und neu den "
+                 "berichtigten Wert, grund die Begruendung. Woertliche Zitate aus dem "
+                 "Katalog bei Speer (2003) sind ausgelassen. Siehe LIESMICH.md.")
+
+FENSTER = 30
+
 KATALOGFELDER = ("name", "industriezweigSpeer", "adresse", "ort",
                  "verortungHinweis", "adresseHeute")
 
@@ -104,57 +117,126 @@ def geojson_ohne_speer(geojson):
 
 
 def korrekturen_ohne_speer(korrekturen):
-    """Kopie ohne Eintraege, die Katalogtext setzen (feld == SpeerText)."""
+    """Kopie ohne Eintraege, die Katalogtext setzen (feld == SpeerText), mit
+    ausgelassenen Katalogzitaten in den Begruendungen und eigenem Hinweis."""
     aus = {}
     for nr, eintraege in korrekturen.items():
+        if nr == "_hinweis":
+            aus[nr] = PAKET_HINWEIS
+            continue
         if not isinstance(eintraege, list):
             aus[nr] = copy.deepcopy(eintraege)
             continue
-        rest = [copy.deepcopy(e) for e in eintraege if e.get("feld") != "SpeerText"]
+        rest = []
+        for e in eintraege:
+            if e.get("feld") == "SpeerText":
+                continue
+            e = copy.deepcopy(e)
+            if isinstance(e.get("grund"), str):
+                e["grund"] = _ZITAT.sub(f'"{ZITAT_ERSATZ}"', e["grund"])
+            rest.append(e)
         if rest:
             aus[nr] = rest
     return aus
 
 
-def speer_fenster(geojson, laenge=40):
-    """Textstuecke, an denen sich Speer-Text im Paket verraten wuerde."""
+def normalisiere(text):
+    """Vergleichsform: Trennungen am Zeilenende zusammengezogen, ss fuer ß,
+    klein, ohne Anfuehrungszeichen, Leerraum zu einem Leerzeichen."""
+    text = re.sub(r"-\s*\n\s*", "", text)
+    text = text.replace("ß", "ss").lower()
+    text = re.sub(r"[\"„“”«»‚‘’']", "", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def fenster_von(text, laenge=FENSTER):
+    """Alle Textstuecke der Laenge laenge, gleitend ueber den ganzen Text."""
+    t = normalisiere(text or "")
+    return {t[i:i + laenge] for i in range(len(t) - laenge + 1)}
+
+
+def speer_fenster(geojson, laenge=FENSTER):
+    """Textstuecke, an denen sich Speer-Text im Paket verraten wuerde:
+    gleitend ueber speerText und die Produkte der Ruestungstabelle."""
     fenster = set()
     for feat in geojson.get("features", []):
         p = feat["properties"]
-        for zeile in (p.get("speerText") or "").splitlines():
-            zeile = zeile.strip()
-            if len(zeile) >= laenge:
-                fenster.add(zeile[:laenge])
+        fenster |= fenster_von(p.get("speerText"), laenge)
         for e in p.get("ruestungsgueter") or []:
-            produkt = (e.get("produkt") or "").strip()
-            if len(produkt) >= 30:
-                fenster.add(produkt[:30])
+            fenster |= fenster_von(e.get("produkt"), laenge)
     return fenster
 
 
-def erlaubte_texte(geojson, korrekturen=None):
+def erlaubte_fenster(geojson, korrekturen=None, normdaten=None, laenge=FENSTER):
     """Was ein Fenster treffen darf: Katalogangaben, die ohnehin Tabellenfelder
-    sind, die eigenen Anmerkungen, die build_data.py an speerText anhaengt
-    (feld quellentextAnmerkung), und die von Hand geprueften Stellen."""
-    erlaubt = [p[f] for feat in geojson.get("features", [])
-               for p in [feat["properties"]] for f in KATALOGFELDER if p.get(f)]
-    for nr, eintraege in (korrekturen or {}).items():
+    sind (Name, Branche laut Speer, Adresse, Ort, die Gruppenbezeichnungen der
+    Meldungen), die eigenen Anmerkungen, die build_data.py an speerText
+    anhaengt (feld quellentextAnmerkung), Bezeichnungen aus den Normdateien
+    und die von Hand geprueften Stellen."""
+    texte = list(GEPRUEFTE_STELLEN)
+    for feat in geojson.get("features", []):
+        p = feat["properties"]
+        texte += [p[f] for f in KATALOGFELDER if p.get(f)]
+        texte += [r["art"] for r in p.get("records", []) if r.get("art")]
+    for eintraege in (korrekturen or {}).values():
         if isinstance(eintraege, list):
-            erlaubt += [e["neu"] for e in eintraege
-                        if e.get("feld") == "quellentextAnmerkung" and e.get("neu")]
-    erlaubt += sorted(GEPRUEFTE_STELLEN)
+            texte += [e["neu"] for e in eintraege
+                      if e.get("feld") == "quellentextAnmerkung" and e.get("neu")]
+    for verweise in ((normdaten or {}).get("unternehmen") or {}).values():
+        texte += [v["label"] for v in verweise if v.get("label")]
+    erlaubt = set()
+    for t in texte:
+        # mit je einem Leerzeichen davor und danach: Steht ein erlaubter Text
+        # mitten in einem Satz, beginnen Fenster auch am Wortzwischenraum
+        t = " " + normalisiere(t) + " "
+        erlaubt |= {t[i:i + laenge] for i in range(len(t) - laenge + 1)}
     return erlaubt
 
 
+def texte_aus_objekt(name, obj):
+    """Alle Zeichenketten eines JSON-Objekts, entschluesselt."""
+    werte = []
+
+    def lauf(o):
+        if isinstance(o, dict):
+            for v in o.values():
+                lauf(v)
+        elif isinstance(o, list):
+            for v in o:
+                lauf(v)
+        elif isinstance(o, str):
+            werte.append(o)
+    lauf(obj)
+    return {name: werte}
+
+
+def paket_texte(ziel):
+    """Zeichenketten aller hochzuladenden Paketdateien, je Datei."""
+    texte = {}
+    for name in sorted(os.listdir(ziel)):
+        pfad = os.path.join(ziel, name)
+        if name == "zenodo-metadaten.md":
+            continue  # wird nicht hochgeladen
+        if name.endswith((".json", ".geojson")):
+            with open(pfad, encoding="utf-8") as f:
+                texte.update(texte_aus_objekt(name, json.load(f)))
+        elif name.endswith(".csv"):
+            with open(pfad, encoding="utf-8-sig", newline="") as f:
+                texte[name] = [z for zeile in csv.reader(f, delimiter=";") for z in zeile if z]
+        else:
+            with open(pfad, encoding="utf-8") as f:
+                texte[name] = [f.read()]
+    return texte
+
+
 def speer_treffer(texte, fenster, erlaubt):
-    """Fenster, die in einer Paketdatei vorkommen und keine Katalogangabe sind."""
+    """Treffer als "<datei>: <Auszug>" -- je Zeichenkette hoechstens einmal."""
+    verboten = fenster - erlaubt
     treffer = []
-    for w in sorted(fenster):
-        if any(w in e for e in erlaubt):
-            continue
-        for datei, text in sorted(texte.items()):
-            if w in text:
-                treffer.append(f"{datei}: {w}")
+    for datei, werte in sorted(texte.items()):
+        for wert in werte:
+            if fenster_von(wert) & verboten:
+                treffer.append(f"{datei}: {wert[:120]}")
     return treffer
 
 
@@ -185,7 +267,7 @@ def datapackage(version, datum, doi, dateien):
             })
         resources.append(res)
     dp = {
-        "profile": "tabular-data-package",
+        "profile": "data-package",
         "name": "zwangsarbeit-wuppertal-unternehmen",
         "title": "Zwangsarbeit in Wuppertaler Unternehmen 1939–1945",
         "version": version,
@@ -220,14 +302,14 @@ def baue(version, ziel, datum, doi=None):
     korrekturen = pruefe_daten._lade("korrekturen.json")
     verstoesse = pruefe_daten.pruefe(geojson, meta, normdaten,
                                      pruefe_daten._lade("beispiele.json", pflicht=False))
+    if os.path.exists(ziel):
+        shutil.rmtree(ziel)  # nie ein altes Paket neben einem Abbruch stehen lassen
     if verstoesse:
         print("ABBRUCH: Daten nicht stimmig, kein Paket gebaut:")
         for v in verstoesse:
             print(f"  - {v}")
         return 1
 
-    if os.path.exists(ziel):
-        shutil.rmtree(ziel)
     os.makedirs(ziel)
 
     dateien = {
@@ -251,13 +333,8 @@ def baue(version, ziel, datum, doi=None):
         with open(os.path.join(ziel, name), "w", encoding="utf-8") as f:
             f.write(text)
 
-    texte = {}
-    for name in sorted(os.listdir(ziel)):
-        if name == "zenodo-metadaten.md":
-            continue  # wird nicht hochgeladen
-        with open(os.path.join(ziel, name), encoding="utf-8-sig") as f:
-            texte[name] = f.read()
-    treffer = speer_treffer(texte, speer_fenster(geojson), erlaubte_texte(geojson, korrekturen))
+    treffer = speer_treffer(paket_texte(ziel), speer_fenster(geojson),
+                            erlaubte_fenster(geojson, korrekturen, normdaten))
     if treffer:
         shutil.rmtree(ziel)
         print("ABBRUCH: Speer-Text im Paket gefunden, Paket entfernt:")

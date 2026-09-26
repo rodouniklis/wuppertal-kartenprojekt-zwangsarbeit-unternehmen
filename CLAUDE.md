@@ -127,11 +127,18 @@ die `SpeerText`-Einträge. `anm` (XLSX-Spalte „Anmerkungen“) mischt
 Katalogzitate, **Namen einzelner Zwangsarbeiterinnen und Zwangsarbeiter** und
 interne Arbeitsnotizen; die CSV enthält es ohnehin nicht. Am Ende sucht das
 Skript Textstücke aus den Speer-Feldern im fertigen Paket und entfernt es bei
-einem Treffer wieder. Ausgenommen sind Katalogangaben, die ohnehin
-Tabellenfelder sind (Name, Branche laut Speer, Adresse, Ort), die eigenen
-`quellentextAnmerkung`-Texte und die von Hand geprüften `GEPRUEFTE_STELLEN`.
-Ein neues Feld mit Katalogtext fällt dadurch auf, auch wenn niemand daran
-denkt, es auszuschließen. So wurde `anm` am 26.9.2026 gefunden.
+einem Treffer wieder. Verglichen wird mit **gleitenden 30-Zeichen-Fenstern**
+über den ganzen Text, nach `normalisiere()` (Trennungen zusammengezogen, ß→ss,
+klein, ohne Anführungszeichen), gegen die entschlüsselten Zeichenketten jeder
+Paketdatei. Ausgenommen sind Katalogangaben, die ohnehin Tabellenfelder sind
+(Name, Branche laut Speer, Adresse, Ort, die Gruppenbezeichnung `art`), die
+eigenen `quellentextAnmerkung`-Texte, Normdaten-Bezeichnungen und die von
+Hand geprüften `GEPRUEFTE_STELLEN` (derzeit leer). Wörtliche Zitate in den
+Begründungen von `korrekturen.json` (in `"…"` oder `'…'`, ab 8 Zeichen)
+ersetzt `korrekturen_ohne_speer()` durch „[Katalogzitat ausgelassen]“; ihr
+`_hinweis` wird durch einen Text für Nachnutzende ersetzt. Ein neues Feld mit
+Katalogtext fällt so auf, auch wenn niemand daran denkt, es auszuschließen:
+Auf diese Weise wurden am 26.9.2026 `anm` und 21 Zitate in Begründungen gefunden.
 
 Begleittexte: `docs/zenodo/LIESMICH.md` (geht ins Paket) und
 `docs/zenodo/zenodo-metadaten.md` (Vorlage für die Eingabemaske, wird nicht

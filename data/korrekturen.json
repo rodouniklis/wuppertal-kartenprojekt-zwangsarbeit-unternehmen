@@ -597,7 +597,7 @@
       "feld": "Adresse",
       "alt": null,
       "neu": "Hauptstr. 23",
-      "grund": "Die Adressspalte war leer, obwohl die Adresse in volladresse steht und sich mit Speer deckt. Hinweis: Nr. 394 ist eine der vierzehn nie geokodierten Nummern und erscheint nicht in unternehmen.geojson. Die Korrektur bleibt trotzdem, damit sie greift, sobald der Standort nachgetragen wird.",
+      "grund": "Die Adressspalte war leer, obwohl die Adresse in volladresse steht und sich mit Speer deckt. Nr. 394 war eine der vierzehn nie geokodierten Nummern; seit der Geometrie-Korrektur unten wird sie nachgetragen und steht in unternehmen.geojson.",
       "beleg": "Speer 2003, Nr. 394"
     },
     {
