@@ -22,7 +22,19 @@ python3 scripts/build_data.py
 # Writes: data/unternehmen.geojson + data/meta.json + data/unternehmen.csv
 ```
 
-Requires `openpyxl`. Only needed when one of the inputs changes.
+Requires Python 3.10+ and `openpyxl` (`pip install -r requirements.txt`).
+Only needed when one of the inputs changes.
+
+Der Build bricht ab, ohne etwas zu schreiben, wenn eine Korrektur nicht mehr
+passt (Wächter) oder die Daten nicht stimmig sind (`scripts/pruefe_daten.py`:
+doppelte Standorte, Verortung ohne Geometrie, Koordinaten außerhalb
+Wuppertals, ungültige Daten, `m + w > gesamt`, unbekannte Nummern in
+`normdaten.json`/`beispiele.json`, `meta.json` passt nicht zum GeoJSON).
+`--trotzdem` baut dennoch. Am Ende steht ein Änderungsbericht gegen den
+letzten Commit. Fünf Meldungen mit `m + w > gesamt` stehen so im Druck und
+sind in `BEKANNTE_DRUCKFEHLER_MW` benannt.
+
+Tests: `python3 -m unittest discover -s scripts -p 'test_*.py'`
 
 Die Quellen liegen in `quellen/`: die XLSX, das geokodierte GeoJSON und
 `geocoding.csv`, die Eingabe der einmaligen Nominatim-Geokodierung. Diese

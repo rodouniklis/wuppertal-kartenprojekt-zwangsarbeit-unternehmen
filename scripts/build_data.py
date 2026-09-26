@@ -7,12 +7,16 @@ quellen/unternehmenGeocodiert.geojson.
 Option B: Ein Feature pro (Nr., StandortNr) mit verschachteltem records-Array.
 """
 
+import argparse
 import csv
 import json
 import os
 import re
+import sys
 
 import openpyxl
+
+import pruefe_daten
 
 # ---------- Pfade ----------
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -24,6 +28,16 @@ OUT_CSV = os.path.join(BASE, "data", "unternehmen.csv")
 KORREKTUREN_PATH = os.path.join(BASE, "data", "korrekturen.json")
 SPEER_SEITEN_PATH = os.path.join(BASE, "data", "speer_seiten.json")
 RUESTUNG_PATH = os.path.join(BASE, "data", "ruestungsgueter.csv")
+
+# Treffer des Waechters: Korrekturen, deren "alt" nicht mehr passt, und
+# Katalogeintraege, die sich nicht sauber trennen lassen. main() schreibt
+# nur, wenn die Liste leer bleibt -- oder mit --trotzdem.
+WAECHTER = []
+
+
+def warne(text):
+    print(f"  WARNUNG: {text}")
+    WAECHTER.append(text)
 
 # Nominatim-Treffer dieser Art benennen nur einen Ortsteil, kein Gebäude
 GROBE_TREFFER = {
@@ -145,10 +159,10 @@ def xlsx_korrekturen_anwenden(rows, korrekturen):
     for (nr, i), treffer in sorted(getroffen.items()):
         if treffer == 0:
             eintrag = korrekturen[nr][i]
-            print(f"  WARNUNG: Nr. {nr}, Feld {eintrag['feld']}: keine Zeile trägt "
+            warne(f"Nr. {nr}, Feld {eintrag['feld']}: keine Zeile trägt "
                   f"den erwarteten Wert {eintrag.get('alt')!r} -- Korrektur übersprungen")
     for nr, feld in sorted(unbekannt):
-        print(f"  WARNUNG: Nr. {nr}, Feld {feld!r} ist weder eine XLSX-Spalte noch "
+        warne(f"Nr. {nr}, Feld {feld!r} ist weder eine XLSX-Spalte noch "
               f"ein bekanntes Merge-Feld -- Korrektur ignoriert")
     return geaendert
 
@@ -174,7 +188,7 @@ def zusatzzeilen_anlegen(rows, korrekturen):
                 continue
             vorlage = next((r for r in rows if nr_key(r.get("Nr.")) == nr), None)
             if vorlage is None:
-                print(f"  WARNUNG: Nr. {nr} hat keine Zeile als Vorlage -- "
+                warne(f"Nr. {nr} hat keine Zeile als Vorlage -- "
                       f"Zusatzzeile übersprungen")
                 continue
             neu = eintrag["neu"]
@@ -184,7 +198,7 @@ def zusatzzeilen_anlegen(rows, korrekturen):
                 for r in rows
             )
             if schon_da:
-                print(f"  WARNUNG: Nr. {nr}: Zusatzzeile ist bereits vorhanden -- "
+                warne(f"Nr. {nr}: Zusatzzeile ist bereits vorhanden -- "
                       f"übersprungen (steht sie inzwischen in der XLSX?)")
                 continue
             zeile = dict(vorlage)
@@ -222,7 +236,7 @@ def zeilen_entfernen(rows, korrekturen):
                         for feld, wert in muster.items())
             ]
             if not treffer:
-                print(f"  WARNUNG: Nr. {nr}: keine Zeile passt auf {muster!r} -- "
+                warne(f"Nr. {nr}: keine Zeile passt auf {muster!r} -- "
                       f"Entfernung übersprungen")
                 continue
             for r in treffer:
@@ -268,7 +282,7 @@ def quellentext_anmerkungen(rows, korrekturen):
         gesetzt.add(nr)
     for nr in anmerkungen:
         if nr not in gesetzt:
-            print(f"  WARNUNG: Nr. {nr} hat keinen Quellentext -- Anmerkung übersprungen")
+            warne(f"Nr. {nr} hat keinen Quellentext -- Anmerkung übersprungen")
     if gesetzt:
         print(f"  {len(gesetzt)} Anmerkung(en) an Quellentexte angefügt "
               f"(Nr. {', '.join(sorted(gesetzt, key=nr_sort))})")
@@ -456,7 +470,7 @@ def speertexte_auftrennen(rows):
             if not probe or not rest.lower().startswith(probe):
                 continue
             if texte.get(ziel):
-                print(f"  WARNUNG: Nr. {ziel} hat bereits einen Quellentext - "
+                warne(f"Nr. {ziel} hat bereits einen Quellentext - "
                       f"Trennstelle in Nr. {nr} uebersprungen")
                 continue
             schnitte.setdefault(nr, []).append((idx, ziel))
@@ -678,7 +692,7 @@ def build_merged_geojson(xlsx_rows, geo_data, korrekturen, speer_seiten, ruestun
             # als gar keine.
             vorgefunden = geom.get("coordinates") if geom else None
             if not koordinaten_gleich(vorgefunden, geo_korr.get("alt")):
-                print(f"  WARNUNG: Nr. {nr}, Standort {snr}, Geometrie: erwartet "
+                warne(f"Nr. {nr}, Standort {snr}, Geometrie: erwartet "
                       f"{geo_korr.get('alt')!r}, vorgefunden {vorgefunden!r} "
                       f"-- Korrektur übersprungen")
                 geo_korr = None
@@ -731,7 +745,7 @@ def build_merged_geojson(xlsx_rows, geo_data, korrekturen, speer_seiten, ruestun
         adr_korr = adresse_heute_korrektur(korrekturen, nr, snr)
         if adr_korr is not None:
             if safe_str(adr_korr.get("alt")) is not None:
-                print(f"  WARNUNG: Nr. {nr}, Feld adresseHeute: erwartet "
+                warne(f"Nr. {nr}, Feld adresseHeute: erwartet "
                       f"{safe_str(adr_korr.get('alt'))!r}, vorgefunden None "
                       f"-- Korrektur übersprungen")
             else:
@@ -789,7 +803,7 @@ def build_merged_geojson(xlsx_rows, geo_data, korrekturen, speer_seiten, ruestun
         geo_korr = geometrie_korrektur(korrekturen, nr, "1")
         if geo_korr is not None:
             if not koordinaten_gleich(None, geo_korr.get("alt")):
-                print(f"  WARNUNG: Nr. {nr}, Geometrie: erwartet "
+                warne(f"Nr. {nr}, Geometrie: erwartet "
                       f"{geo_korr.get('alt')!r}, vorgefunden None "
                       f"-- Korrektur übersprungen")
             else:
@@ -988,7 +1002,13 @@ def build_csv(merged_geojson):
     return zeilen
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
+    parser.add_argument("--trotzdem", action="store_true",
+                        help="auch bei Treffern des Waechters schreiben")
+    args = parser.parse_args(argv)
+    WAECHTER.clear()
+
     print("Lese XLSX...")
     xlsx_rows = read_xlsx(XLSX_PATH)
     print(f"  {len(xlsx_rows)} Zeilen geladen")
@@ -1037,6 +1057,29 @@ def main():
           f"{len(meta['zaArten'])} ZA-Arten, "
           f"{len(meta['stadtteile'])} Stadtteile")
 
+    if WAECHTER and not args.trotzdem:
+        print(f"\nABBRUCH: {len(WAECHTER)} Treffer des Wächters, nichts geschrieben:")
+        for t in WAECHTER:
+            print(f"  - {t}")
+        print("Die Korrekturen in data/korrekturen.json pruefen; "
+              "mit --trotzdem wird dennoch gebaut.")
+        return 1
+
+    normdaten = beispiele = None
+    for name in ("normdaten.json", "beispiele.json"):
+        pfad = os.path.join(BASE, "data", name)
+        if os.path.exists(pfad):
+            with open(pfad, encoding="utf-8") as f:
+                if name == "normdaten.json":
+                    normdaten = json.load(f)
+                else:
+                    beispiele = json.load(f)
+    verstoesse = pruefe_daten.pruefe(merged, meta, normdaten, beispiele)
+    if verstoesse and not args.trotzdem:
+        pruefe_daten.berichte(verstoesse, meta["stats"])
+        print("\nABBRUCH: Daten nicht stimmig, nichts geschrieben.")
+        return 1
+
     os.makedirs(os.path.dirname(OUT_GEOJSON), exist_ok=True)
 
     print(f"Schreibe {OUT_GEOJSON}...")
@@ -1066,6 +1109,10 @@ def main():
     print(f"  data/meta.json: {meta_size:.1f} KB")
     print(f"  data/unternehmen.csv: {csv_size:.0f} KB")
 
+    print()
+    pruefe_daten.berichte(verstoesse, meta["stats"])
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
