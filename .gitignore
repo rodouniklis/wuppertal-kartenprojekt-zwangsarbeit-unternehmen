@@ -28,3 +28,13 @@ docs/normdaten/machbarkeit-pm20.md
 docs/normdaten/machbarkeit-zweigwerke.md
 docs/normdaten/machbarkeit-unternehmen.md
 docs/normdaten/machbarkeit-begriffe.md
+
+# Katalogtexte aus Speer 2003 (OCR). Keine Zustimmung zur Veroeffentlichung;
+# lokal fuer die Arbeit am Datensatz, aber nicht im oeffentlichen Repo.
+Speer/
+
+# Alte Sicherungskopien -- Git ist die Sicherung.
+Backup/
+
+# Zenodo-Datenpaket, von scripts/baue_zenodo_paket.py erzeugt
+dist/
