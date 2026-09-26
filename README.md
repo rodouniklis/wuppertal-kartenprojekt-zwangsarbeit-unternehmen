@@ -60,7 +60,9 @@ Betrieb neu gemeldet wird.
 > in der CSV deshalb nur beim ersten Standort. Wer über die GeoJSON-Punkte
 > summiert, zählt sie mehrfach.
 
-Ein zitierfähiger Datensatz mit DOI erscheint auf Zenodo.
+Ein zitierfähiger Datensatz mit DOI erscheint auf Zenodo. Er enthält alle
+Dateien der Tabelle oben, aber nicht die wörtlichen Katalogtexte aus Speer
+(2003), für die keine offene Lizenz vorliegt.
 <!-- Link und DOI nach der Veröffentlichung ergänzen -->
 
 ## Von der Druckseite zur Karte

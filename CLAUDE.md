@@ -113,6 +113,33 @@ Wiedereinstieg (der `localStorage` hängt am Port!) — steht in
 `docs/normdaten/weiterarbeit.md`. Von Hand geschrieben, wie
 `docs/verortung-weiterarbeit.md`, und von keinem Skript überschrieben.
 
+### Zenodo-Datenpaket
+
+```bash
+python3 scripts/baue_zenodo_paket.py [--version 1.0] [--doi 10.5281/zenodo.NNN]
+# Schreibt: dist/zenodo-<version>/ (git-ignoriert)
+```
+
+Das Paket enthält **keine Speer-Texte**: Für sie gibt es keine Zustimmung von
+Autor oder Verlag. `geojson_ohne_speer()` entfernt `speerText`,
+`ruestungsgueter` und das Feld `anm` der Meldungen, `korrekturen_ohne_speer()`
+die `SpeerText`-Einträge. `anm` (XLSX-Spalte „Anmerkungen“) mischt
+Katalogzitate, **Namen einzelner Zwangsarbeiterinnen und Zwangsarbeiter** und
+interne Arbeitsnotizen; die CSV enthält es ohnehin nicht. Am Ende sucht das
+Skript Textstücke aus den Speer-Feldern im fertigen Paket und entfernt es bei
+einem Treffer wieder. Ausgenommen sind Katalogangaben, die ohnehin
+Tabellenfelder sind (Name, Branche laut Speer, Adresse, Ort), die eigenen
+`quellentextAnmerkung`-Texte und die von Hand geprüften `GEPRUEFTE_STELLEN`.
+Ein neues Feld mit Katalogtext fällt dadurch auf, auch wenn niemand daran
+denkt, es auszuschließen. So wurde `anm` am 26.9.2026 gefunden.
+
+Begleittexte: `docs/zenodo/LIESMICH.md` (geht ins Paket) und
+`docs/zenodo/zenodo-metadaten.md` (Vorlage für die Eingabemaske, wird nicht
+hochgeladen); Platzhalter `$version`, `$datum`, `$doi`. Die Zahlen darin sind
+von Hand eingesetzt und bei einer neuen Version nachzurechnen. Hochgeladen
+wird **von Hand**, nicht über die GitHub-Zenodo-Anbindung: Die würde das ganze
+Repository samt `speerText` archivieren.
+
 Korrekturen an den Quelldaten gehören nach `data/korrekturen.json` — niemals direkt
 in die XLSX oder das geokodierte GeoJSON. `build_data.py` wendet sie beim Bauen an
 und warnt, wenn ein vorgefundener Wert nicht mehr dem in `alt` notierten entspricht.
@@ -415,7 +442,7 @@ Feature properties:
 | `adresseHeute` | string | heutige Adresse bei **belegter** Umbenennung; kommt ausschließlich aus `data/korrekturen.json` (`"feld": "adresseHeute"`), wird nicht abgeleitet. Derzeit genau ein Eintrag: Nr. 156 |
 | `speerSeite` | string | Seite bei Speer 2003, z. B. `"514"` oder `"514–515"` |
 | `ruestungsgueter` | array | `[{produkt, quelle, seite, speerName}, ...]` aus `data/ruestungsgueter.csv`; leer, wenn Speer 18.2 den Betrieb nicht nennt |
-| `records` | array | `[{datum, datumVon, datumBis, art, gesamt, m, w}, ...]` |
+| `records` | array | `[{datum, datumVon, datumBis, art, gesamt, m, w, anm?}, ...]`; `anm` nur bei 42 Meldungen, aus der XLSX-Spalte „Anmerkungen“ (Katalogzitate, Personennamen, Arbeitsnotizen — nicht im Zenodo-Paket) |
 
 ### Data: `data/normdaten.json`
 

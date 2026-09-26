@@ -12,7 +12,7 @@ genannten Ausnahmen.
 
 | Bestand | Rechte |
 |---|---|
-| Feld `speerText` in `data/unternehmen.geojson`, `data/ruestungsgueter.csv` und das Feld `ruestungsgueter` | wörtliche Wiedergaben aus Speer, Florian: *Ausländer im „Arbeitseinsatz“ in Wuppertal*, Wuppertal 2003. **Nicht** unter CC BY; die Rechte liegen beim Autor beziehungsweise Verlag. |
+| Feld `speerText` in `data/unternehmen.geojson`, `data/ruestungsgueter.csv`, das Feld `ruestungsgueter` und die Katalogzitate im Feld `anm` der Meldungen | wörtliche Wiedergaben aus Speer, Florian: *Ausländer im „Arbeitseinsatz“ in Wuppertal*, Wuppertal 2003. **Nicht** unter CC BY; die Rechte liegen beim Autor beziehungsweise Verlag. |
 | `data/wuppertal-umriss.geojson` | © OpenStreetMap-Mitwirkende, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | `vendor/` | Leaflet (BSD-2-Clause), Chart.js (MIT); Lizenztexte im jeweiligen Ordner |
 

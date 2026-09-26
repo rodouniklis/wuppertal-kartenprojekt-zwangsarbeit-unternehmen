@@ -21,7 +21,9 @@ nennt zu jedem Unternehmen die Seite bei Speer.
 
 **Nicht enthalten** sind die Katalogtexte selbst (in der Karte: Feld
 `speerText`) und Speers Tabelle der Rüstungsproduktion. Für sie liegt keine
-Zustimmung zur Veröffentlichung unter einer offenen Lizenz vor.
+Zustimmung zur Veröffentlichung unter einer offenen Lizenz vor. Ebenfalls
+nicht enthalten sind Anmerkungen zu einzelnen Meldungen, die teils aus dem
+Katalog zitieren und teils Namen einzelner Menschen nennen.
 
 ## Dateien
 
