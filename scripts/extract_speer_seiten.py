@@ -18,7 +18,7 @@ import subprocess
 import sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-XLSX_PATH = os.path.join(BASE, "mainZwangsarbeit.xlsx")
+XLSX_PATH = os.path.join(BASE, "quellen", "mainZwangsarbeit.xlsx")
 OUT_PATH = os.path.join(BASE, "data", "speer_seiten.json")
 
 PDF_SEITEN = 58

@@ -17,12 +17,21 @@ A local server is required because `fetch()` loads GeoJSON data (won't work with
 
 ```bash
 python3 scripts/build_data.py
-# Reads: mainZwangsarbeit.xlsx + unternehmenGeocodiert.geojson
+# Reads: quellen/mainZwangsarbeit.xlsx + quellen/unternehmenGeocodiert.geojson
 #        + data/korrekturen.json, data/speer_seiten.json, data/ruestungsgueter.csv
 # Writes: data/unternehmen.geojson + data/meta.json + data/unternehmen.csv
 ```
 
 Requires `openpyxl`. Only needed when one of the inputs changes.
+
+Die Quellen liegen in `quellen/`: die XLSX, das geokodierte GeoJSON und
+`geocoding.csv`, die Eingabe der einmaligen Nominatim-Geokodierung. Diese
+Geokodierung lief in QGIS und ist nicht als Skript im Repo; ihr Ergebnis gilt
+als eingefrorene Quelle, Berichtigungen gehen nach `korrekturen.json`.
+
+`about/bibliographie.html` wird von Hand gepflegt. Der frühere Generator liegt
+mit seiner Textvorlage in `docs/archiv/bibliographie/` und ist veraltet — nicht
+mehr aufrufen.
 
 Die Seitenzahlen bei Speer stammen aus einem eigenen Lauf über die OCR-PDF:
 
@@ -139,12 +148,11 @@ The `about/` subdirectory uses `../` relative paths for assets.
 ### Data Pipeline
 
 ```
-mainZwangsarbeit.xlsx ──────┐
-unternehmenGeocodiert.      │
-  geojson ──────────────────┤
-data/korrekturen.json ──────┼─ scripts/build_data.py ──→ data/unternehmen.geojson (695 KB)
-data/speer_seiten.json ─────┤                          → data/meta.json (filter values, stats)
-data/ruestungsgueter.csv ───┘                          → data/unternehmen.csv (Auswertungstabelle)
+quellen/mainZwangsarbeit.xlsx ──────────┐
+quellen/unternehmenGeocodiert.geojson ──┤
+data/korrekturen.json ──────────────────┼─ scripts/build_data.py ──→ data/unternehmen.geojson (695 KB)
+data/speer_seiten.json ─────────────────┤                          → data/meta.json (filter values, stats)
+data/ruestungsgueter.csv ───────────────┘                          → data/unternehmen.csv (Auswertungstabelle)
 ```
 
 Fehlen `korrekturen.json`, `speer_seiten.json` oder `ruestungsgueter.csv`, baut

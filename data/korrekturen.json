@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Belegte Korrekturen an den Quelldaten. Werden von scripts/build_data.py beim Erzeugen angewendet, damit mainZwangsarbeit.xlsx und unternehmenGeocodiert.geojson unverändert bleiben und die Änderungen nachvollziehbar sind.",
+  "_hinweis": "Belegte Korrekturen an den Quelldaten. Werden von scripts/build_data.py beim Erzeugen angewendet, damit quellen/mainZwangsarbeit.xlsx und quellen/unternehmenGeocodiert.geojson unverändert bleiben und die Änderungen nachvollziehbar sind.",
   "74": [
     {
       "feld": "geometrie",

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-Merge-Skript: Erzeugt data/unternehmen.geojson und data/meta.json
-aus mainZwangsarbeit.xlsx + unternehmenGeocodiert.geojson.
+Merge-Skript: Erzeugt data/unternehmen.geojson, data/meta.json und
+data/unternehmen.csv aus quellen/mainZwangsarbeit.xlsx +
+quellen/unternehmenGeocodiert.geojson.
 
 Option B: Ein Feature pro (Nr., StandortNr) mit verschachteltem records-Array.
 """
@@ -15,8 +16,8 @@ import openpyxl
 
 # ---------- Pfade ----------
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-XLSX_PATH = os.path.join(BASE, "mainZwangsarbeit.xlsx")
-GEO_PATH = os.path.join(BASE, "unternehmenGeocodiert.geojson")
+XLSX_PATH = os.path.join(BASE, "quellen", "mainZwangsarbeit.xlsx")
+GEO_PATH = os.path.join(BASE, "quellen", "unternehmenGeocodiert.geojson")
 OUT_GEOJSON = os.path.join(BASE, "data", "unternehmen.geojson")
 OUT_META = os.path.join(BASE, "data", "meta.json")
 OUT_CSV = os.path.join(BASE, "data", "unternehmen.csv")
