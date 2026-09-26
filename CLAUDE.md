@@ -18,10 +18,11 @@ A local server is required because `fetch()` loads GeoJSON data (won't work with
 ```bash
 python3 scripts/build_data.py
 # Reads: mainZwangsarbeit.xlsx + unternehmenGeocodiert.geojson
-# Writes: data/unternehmen.geojson + data/meta.json
+#        + data/korrekturen.json, data/speer_seiten.json, data/ruestungsgueter.csv
+# Writes: data/unternehmen.geojson + data/meta.json + data/unternehmen.csv
 ```
 
-Requires `openpyxl`. Only needed when the XLSX or geocoded GeoJSON changes.
+Requires `openpyxl`. Only needed when one of the inputs changes.
 
 Die Seitenzahlen bei Speer stammen aus einem eigenen Lauf über die OCR-PDF:
 
@@ -138,11 +139,35 @@ The `about/` subdirectory uses `../` relative paths for assets.
 ### Data Pipeline
 
 ```
-mainZwangsarbeit.xlsx ──┐
-                        ├─ scripts/build_data.py ──→ data/unternehmen.geojson (631 KB)
-unternehmenGeocodiert.  │                          → data/meta.json (filter values, stats)
-  geojson ──────────────┘
+mainZwangsarbeit.xlsx ──────┐
+unternehmenGeocodiert.      │
+  geojson ──────────────────┤
+data/korrekturen.json ──────┼─ scripts/build_data.py ──→ data/unternehmen.geojson (695 KB)
+data/speer_seiten.json ─────┤                          → data/meta.json (filter values, stats)
+data/ruestungsgueter.csv ───┘                          → data/unternehmen.csv (Auswertungstabelle)
 ```
+
+Fehlen `korrekturen.json`, `speer_seiten.json` oder `ruestungsgueter.csv`, baut
+das Skript ohne sie weiter und meldet das auf der Konsole.
+
+**`data/ruestungsgueter.csv`** — Speers Tabelle der Wuppertaler Firmen im Zweiten
+Weltkrieg (Abschnitt 18.2, Buchseiten 616–621), per OCR gewonnen und von Hand
+nachgearbeitet. Semikolon-getrennt, Spalten `seite;speerName;produkt;quelle;kartenname`.
+Die Spalte `kartenname` trägt die **geprüfte** Zuordnung zum Unternehmensnamen der
+Karte; Zeilen ohne sie gehören zu Firmen, die nicht im Zwangsarbeit-Katalog stehen,
+und bleiben unberücksichtigt. `ruestung_fuer()` gleicht über den Namen ab und
+versucht es bei Misserfolg ohne den Zusatz, den `korrekturen.json` einem Namen
+gegeben haben kann. Ergebnis: das Feld `ruestungsgueter` bei 117 Unternehmen,
+in der Seitenleiste der aufklappbare Block „Nachgewiesene Rüstungsproduktion“.
+
+**`data/unternehmen.csv`** — flache Tabelle für die Auswertung außerhalb der Karte,
+eine Zeile je (Standort, Zählung), derzeit 1771 Zeilen; UTF-8 mit BOM und Semikolon,
+damit Tabellenprogramme Umlaute und Kommata im Text richtig lesen. Unternehmen
+ohne Zählung erscheinen mit einer Zeile und leeren Zählfeldern. **Die Zählungen
+stehen nur an `standortNr` 1** — Speer trennt sie nicht nach Standorten; wer
+`gesamt` über alle Zeilen summiert, zählt die elf Mehrfachstandorte sonst
+mehrfach (derselbe Fehler steckte bis Juli 2026 in der Statistikseite). Keine
+Seite lädt oder verlinkt die Datei.
 
 **Option B data model**: one GeoJSON Feature per `(Nr., StandortNr)` — 445 features total (426 with geometry). 14 davon entstehen nicht aus dem geokodierten GeoJSON, sondern werden von `build_data.py` nachgetragen: Betriebe ohne Adressspalte kamen dort nie an und fehlten früher ganz. Each feature has a nested `records` array with all time-series data for that company. Multi-location companies (11 with 2+ addresses) appear as separate features sharing the same `nr`.
 
@@ -366,6 +391,7 @@ Feature properties:
 | `verortungHinweis` | string | Klartext, wie ein korrigierter Punkt zustande kam, z. B. „über die Nachbarnummer 143 verortet". Nur aus `data/korrekturen.json` (im `geometrie`-Eintrag), sonst `null`. Ersetzt in der Seitenleiste den pauschalen Text zur Stufe. Derzeit 34 Einträge |
 | `adresseHeute` | string | heutige Adresse bei **belegter** Umbenennung; kommt ausschließlich aus `data/korrekturen.json` (`"feld": "adresseHeute"`), wird nicht abgeleitet. Derzeit genau ein Eintrag: Nr. 156 |
 | `speerSeite` | string | Seite bei Speer 2003, z. B. `"514"` oder `"514–515"` |
+| `ruestungsgueter` | array | `[{produkt, quelle, seite, speerName}, ...]` aus `data/ruestungsgueter.csv`; leer, wenn Speer 18.2 den Betrieb nicht nennt |
 | `records` | array | `[{datum, datumVon, datumBis, art, gesamt, m, w}, ...]` |
 
 ### Data: `data/normdaten.json`
