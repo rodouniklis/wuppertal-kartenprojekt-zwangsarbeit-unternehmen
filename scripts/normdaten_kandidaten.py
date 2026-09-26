@@ -3,8 +3,9 @@
 
 Dieses Skript entscheidet nichts. Es schlaegt vor, und zwar absichtlich
 grosszuegig: lieber vier Kandidaten zur Durchsicht als ein automatisch
-gesetzter falscher Treffer. Die Entscheidung faellt von Hand und gehoert
-nach data/normdaten.json -- so, wie Korrekturen an den Quelldaten nach
+gesetzter falscher Treffer. Die Entscheidung faellt von Hand; sie steht in
+docs/normdaten/urteile.json, und normdaten_uebernehmen.py macht daraus
+data/normdaten.json -- so, wie Korrekturen an den Quelldaten nach
 data/korrekturen.json gehoeren und nicht in die XLSX.
 
     python3 scripts/normdaten_kandidaten.py unternehmen  # geschichtete Stichprobe

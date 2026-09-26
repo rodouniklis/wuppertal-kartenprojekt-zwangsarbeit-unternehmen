@@ -1,19 +1,22 @@
 # Prüfliste: unsicher verortete Standorte
 
-154 von 431 Standorten
+166 von 445 Standorten
+
+Was sich daran noch aendern liesse und welche Quellen dafuer in Frage
+kommen: [verortung-weiterarbeit.md](verortung-weiterarbeit.md).
 
 ## Worum es geht
 
 Geprüft wird alles, was nicht `hausgenau` verortet ist:
 
-- **`strassengenau`** (144) — die Geokodierung traf
+- **`strassengenau`** (145) — die Geokodierung traf
   nur die Straße. Der Punkt sitzt auf dem Straßenmittelpunkt und kann einige
   hundert Meter neben dem tatsächlichen Betriebsgelände liegen.
 - **`ungefaehr`** (2) — nur der Ortsteil ist getroffen.
-- **`ohne`** (8) — gar keine Koordinate. Diese Standorte
+- **`ohne`** (19) — gar keine Koordinate. Diese Standorte
   erscheinen auf keiner Karte.
 
-Die Liste sagt für jeden dieser 154 Standorte, **warum** das so ist und
+Die Liste sagt für jeden dieser 166 Standorte, **warum** das so ist und
 **ob** sich daran etwas ändern lässt.
 
 ## Wie geprüft wurde
@@ -23,11 +26,11 @@ geholt (61.706 Adressen mit Straße und Hausnummer) und lokal gegen die
 Quelladressen abgeglichen — mit normalisierten Straßennamen (`Str.` ↔ `Straße`,
 Zusammen-/Getrenntschreibung, Umlaute) und aufgelösten Hausnummernbereichen.
 
-**Kalibrierung:** derselbe Abgleich findet 191 von 202 (95 %)
+**Kalibrierung:** derselbe Abgleich findet 192 von 204 (94 %)
 der bereits *hausgenau* verorteten Adressen wieder. Die Methode ist also belastbar;
 wenn sie eine Adresse nicht findet, liegt das nicht am Verfahren.
 
-Bei den unsicheren findet sie dagegen nur 2 von 83
+Bei den unsicheren findet sie dagegen nur 2 von 84
 (2 %). **Das ist der zentrale Befund: diese Adressen sind nicht
 schlecht geokodiert, sie existieren heute überwiegend nicht mehr.** Kriegszerstörung,
 Neubebauung, Umnummerierung.
@@ -38,10 +41,10 @@ Neubebauung, Umnummerierung.
 |---|---|---:|
 | **A** | Hausnummer existiert heute — hausgenau nachverortbar | 2 |
 | **B** | Nummer selbst weg, aber eine Nummer aus dem angegebenen Bereich bzw. die Nummer ohne Zusatz existiert | 34 |
-| **C** | Straße existiert, diese Hausnummer heute nicht mehr | 103 |
+| **C** | Straße existiert, diese Hausnummer heute nicht mehr | 104 |
 | **D** | Die Quelle nennt gar keine Hausnummer | 6 |
-| **E** | Straßenname heute nicht auffindbar | 9 |
-| | **gesamt** | **154** |
+| **E** | Straßenname heute nicht auffindbar | 20 |
+| | **gesamt** | **166** |
 
 ## A — hausgenau nachverortbar
 
@@ -228,6 +231,7 @@ Die Straße gibt es, die Hausnummer nicht mehr. Ohne historische Quellen
 | 342 (2) | Gustav Rafflenbeul, Schwelm [=Hansa-Werk und Raffawerk Gustav Rafflenbeul] | Oberdörnen 72 | Barmen | Straße |
 | 347 | Reichmann & Co. | Bendahlerstr. 30 | Barmen | Straße |
 | 350 | Otto Reinshagen | Dörpfeldstr. 49-51 | Ronsdorf | Straße |
+| 355 | Rheinisch-Westfälische Kalkwerke | Dornaper Str. 16 | Vohwinkel | Straße |
 | 359 | Heinrich Röttger | Kölner Str. 88 | Elberfeld | Straße |
 | 360 | Rosenkranz & Co. | Am Diek 97 a | Oberbarmen | Straße |
 | 373 | Schlieper & Laag GmbH | Buchenhofener Str. 49 | Vohwinkel | Straße |
@@ -286,14 +290,25 @@ aufgelöst und steht oben unter B oder C (siehe `ALIAS` in
 | Nr. | Unternehmen | Adresse (Quelle) | Stadtteil | bisher |
 |---|---|---|---|---|
 | 81 | AGEB - Aktiengesellschaft für Bergwerksbedarf | Hirtenstr. 1-3 | Elberfeld | **keine** |
+| 86 | Hans Birkenstock |  | Vohwinkel | **keine** |
 | 100 | Friedrich Brockhaus | Bleichstraße 8 | Elberfeld | **keine** |
 | 110 | Cramer & Kromberg | Brausenwerther Str. 15 | Elberfeld | Straße |
+| 118 | Gebr. Dohrmann |  | Elberfeld | **keine** |
+| 147 | Fritz & Hoch |  | Elberfeld | **keine** |
+| 163 | Gutehoffnungshütte AG Oberhausen |  |  | **keine** |
+| 164 | Hagedorn |  |  | **keine** |
+| 175 | Hermann Häuser |  |  | **keine** |
+| 184 | Heson Werk [Zweigwerk der Herring & Sohn, Ennepetal-Milspe] |  | Oberbarmen | **keine** |
+| 227 | Keesewinkel |  |  | **keine** |
 | 252 | Emil Krenzler | Fuchsstraße und Sanderstraße | Barmen | **keine** |
 | 285 | Matthes & Weber AG | Auf dem Dorp | Elberfeld | **keine** |
 | 300 | Hans Moog [=Deutsches Leucht- u. Signalmittelwerk Dr. Feistel KG] | Flügel 1 | Ronsdorf | **keine** |
 | 315 | Walter Osthoff | Kiesbergstr. 25 | Elberfeld | **keine** |
 | 319 | Wilhelm Pandel Werkzeugfabrik | Nöllenhammerstraße 31 | Cronenberg | Straße |
+| 346 | Adolf Rebbig |  |  | **keine** |
 | 372 | Hermann Schlenkermann | Straße der Alten Garde 104 (Werth) | Barmen | **keine** |
+| 424 | Friedrich Strack |  |  | **keine** |
+| 458 | Paul Weber |  | Barmen | **keine** |
 
 Zu den geprüften Schreibvarianten im Einzelnen:
 
@@ -321,7 +336,7 @@ Beleg nicht zu setzen:
   auf den Barmer Werth; welcher Abschnitt gemeint ist und wie die Nummerierung
   danach lief, sagt der Eintrag nicht.
 
-## Vollständige Liste (alle 154)
+## Vollständige Liste (alle 166)
 
 | Nr. | Unternehmen | Adresse (Quelle) | Stadtteil | bisher | Form | Befund |
 |---|---|---|---|---|---|---|
@@ -338,6 +353,7 @@ Beleg nicht zu setzen:
 | 81 | AGEB - Aktiengesellschaft für Bergwerksbedarf | Hirtenstr. 1-3 | Elberfeld | **keine** | Bereich | E |
 | 82 | Ferdinand Berns | Theishahnerstr. 112 | Küllenhahn | Straße | einfache Nummer | C |
 | 83 | Otto Berns | Cronenbergerstr. 325 a | Elberfeld | Straße | Nummer mit Zusatz | B |
+| 86 | Hans Birkenstock |  | Vohwinkel | **keine** | ohne Hausnummer | E |
 | 89 | Block & Vaupel | Heckinghauser Str. 143 a | Barmen | Straße | Nummer mit Zusatz | B |
 | 91 | Bocklenberg & Motte (BOMORO) | Schöne Aussicht 12 | Ronsdorf | Straße | einfache Nummer | C |
 | 92 | Carl Bocklenberg & Söhne (Cebor) | Erbschlöerstr. 27 | Ronsdorf | Straße | einfache Nummer | C |
@@ -349,6 +365,7 @@ Beleg nicht zu setzen:
 | 110 | Cramer & Kromberg | Brausenwerther Str. 15 | Elberfeld | Straße | einfache Nummer | E |
 | 114 | Daimler Benz AG | Tannenbergstr. 20-24 | Elberfeld-West | Straße | Bereich | C |
 | 116 | Ferdinand Deisel | Feldstr. | Oberbarmen | Straße | ohne Hausnummer | D |
+| 118 | Gebr. Dohrmann |  | Elberfeld | **keine** | ohne Hausnummer | E |
 | 122 | Dyckerhoff & Widmann KG [Baubüro Jägerwerke] | Mettmannerstr. 79 | Elberfeld-West | Straße | einfache Nummer | A |
 | 123 | Karl Egert | Meckelstr. 16 A | Barmen | Straße | Nummer mit Zusatz | C |
 | 125 | Paul Eigenbrodt | Vor d. Beule 37-39 | Oberbarmen | Straße | Bereich | B |
@@ -356,15 +373,20 @@ Beleg nicht zu setzen:
 | 139 | Walter Finkeldei | Berliner Str. 130 a | Oberbarmen | Straße | Nummer mit Zusatz | B |
 | 141 | Fischer & Schmidt | Westkotter Straße 16 | Oberbarmen | Straße | einfache Nummer | C |
 | 143 | M. Flues & Co. | Deutscher Ring 66 | Elberfeld-West | Straße | einfache Nummer | C |
+| 147 | Fritz & Hoch |  | Elberfeld | **keine** | ohne Hausnummer | E |
 | 157 | August Görts KG | Unterkirchen 23 a | Cronenberg | Straße | Nummer mit Zusatz | B |
 | 162 | Gutehoffnungshütte AG Oberhausen [Dolomit-Steinbruch Lüntenbeck] | Lüntenbeck 2c | Vohwinkel | Ortsteil | Nummer mit Zusatz | C |
+| 163 | Gutehoffnungshütte AG Oberhausen |  |  | **keine** | ohne Hausnummer | E |
+| 164 | Hagedorn |  |  | **keine** | ohne Hausnummer | E |
 | 165 | Hagen & Wolff | Haspeler Str. 216 | Barmen | Straße | einfache Nummer | C |
 | 166 | Ferdinand von Hagen Söhne & Koch | Vohwinkeler Str. 97 | Vohwinkel | Straße | einfache Nummer | C |
 | 169 | Ernst Halfmann | Höchsten 76 | Elberfeld | Straße | einfache Nummer | C |
 | 172 | Hamba Hans A. Müller GmbH & Co. KG | Höhne 42 | Barmen | Straße | einfache Nummer | C |
 | 173 | Gebr. Happich GmbH | Neuenteich 64-76 | Elberfeld | Straße | Bereich | B |
+| 175 | Hermann Häuser |  |  | **keine** | ohne Hausnummer | E |
 | 179 | Sebastian Helmstädter | Alter Markt 619-621 | Barmen | Straße | Bereich | C |
 | 183 | Otto Henrich | Schorfer Str. 10 | Cronenberg | Straße | einfache Nummer | C |
+| 184 | Heson Werk [Zweigwerk der Herring & Sohn, Ennepetal-Milspe] |  | Oberbarmen | **keine** | ohne Hausnummer | E |
 | 187 | Wilhelm Hermes KG | Beule 8 b | Oberbarmen | Straße | Nummer mit Zusatz | C |
 | 190 | Gebr. Hilgeland | Im Rehsiepen 33-35 | Ronsdorf | Straße | Bereich | B |
 | 191 | Dr. Fritz Hillringhaus | Rauental 51-59 | Heckinghausen | Straße | Bereich | B |
@@ -384,6 +406,7 @@ Beleg nicht zu setzen:
 | 224 | Käseberg & Co. KG | Linderhauser Str. 42 a | Oberbarmen | Straße | Nummer mit Zusatz | B |
 | 225 | Fritz Karthaus | Loher Str. 29 a | Barmen | Straße | Nummer mit Zusatz | C |
 | 226 | J. C. E.Kaufmann | Vohwinkeler Str. 161 | Vohwinkel | Straße | einfache Nummer | C |
+| 227 | Keesewinkel |  |  | **keine** | ohne Hausnummer | E |
 | 231 | Peter Kikuth | Gosenburg 47 | Heckinghausen | Straße | einfache Nummer | C |
 | 237 | Hermann Kluge | Wuppermannstr. 23-27 | Barmen | Straße | Bereich | B |
 | 241 | Herbert Kölker | Friedrich-Ebert-Straße 101 | Elberfeld | Straße | einfache Nummer | C |
@@ -430,9 +453,11 @@ Beleg nicht zu setzen:
 | 335 | Prinz & Kremer | Borner Str. 30 | Cronenberg | Straße | einfache Nummer | C |
 | 339 | Ernst Quambusch | Friedrich-Engels-Allee 87 | Barmen | Straße | einfache Nummer | C |
 | 342 (2) | Gustav Rafflenbeul, Schwelm [=Hansa-Werk und Raffawerk Gustav Rafflenbeul] | Oberdörnen 72 | Barmen | Straße | einfache Nummer | C |
+| 346 | Adolf Rebbig |  |  | **keine** | ohne Hausnummer | E |
 | 347 | Reichmann & Co. | Bendahlerstr. 30 | Barmen | Straße | einfache Nummer | C |
 | 350 | Otto Reinshagen | Dörpfeldstr. 49-51 | Ronsdorf | Straße | Bereich | C |
 | 352 | E. u. W. Reitz | Langerfelder Str. 129 c | Langerfeld-Beyenburg | Straße | Nummer mit Zusatz | B |
+| 355 | Rheinisch-Westfälische Kalkwerke | Dornaper Str. 16 | Vohwinkel | Straße | einfache Nummer | C |
 | 357 | Rhenus | Friedrich-Ebert-Straße 149a | Elberfeld | Straße | Nummer mit Zusatz | B |
 | 359 | Heinrich Röttger | Kölner Str. 88 | Elberfeld | Straße | einfache Nummer | C |
 | 360 | Rosenkranz & Co. | Am Diek 97 a | Oberbarmen | Straße | Nummer mit Zusatz | C |
@@ -455,6 +480,7 @@ Beleg nicht zu setzen:
 | 416 | Wilhelm Steeger GmbH | Bahnstr. 47 | Vohwinkel | Straße | einfache Nummer | C |
 | 418 | Otto von den Steinen | Kuchhausen 102 | Cronenberg | Straße | einfache Nummer | C |
 | 423 | Stocko | Kirchhofstraße 52 a | Elberfeld-West | Straße | Nummer mit Zusatz | B |
+| 424 | Friedrich Strack |  |  | **keine** | ohne Hausnummer | E |
 | 427 | Svensson & Kuhler | Simonsstr. 1a-3a | Elberfeld-West | Straße | Nummer mit Zusatz | C |
 | 428 | Carl Aug. Tesche | Teschensudberg 6 | Cronenberg | Ortsteil | einfache Nummer | C |
 | 431 | Maschinenfabrik Tienes | Löhrerlen 117 b | Oberbarmen | Straße | Nummer mit Zusatz | B |
@@ -472,6 +498,7 @@ Beleg nicht zu setzen:
 | 452 | Wagner & Co. | Lenneper Str. 130-130a | Langerfeld | Straße | Bereich | B |
 | 454 | Alfred Wahl | Kaiserstr. 195 | Vohwinkel | Straße | einfache Nummer | C |
 | 457 | Karl Watermann | Schützenstr. 92 | Barmen | Straße | einfache Nummer | C |
+| 458 | Paul Weber |  | Barmen | **keine** | ohne Hausnummer | E |
 | 464 | Wiedenhoff & Wirtz | Kratzkopfstr. 32 | Ronsdorf | Straße | einfache Nummer | C |
 | 467 | Emil Windgassen | Am Stadtbahnhof 6 | Ronsdorf | Straße | einfache Nummer | C |
 | 472 | E.O. Wöhler & Co. | Warndstraße 4-12 | Barmen | Straße | Bereich | C |

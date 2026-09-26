@@ -33,7 +33,7 @@ Veröffentlicht am 22.9.2026 mit Commit `871ae87`.
 | `docs/normdaten/urteile.json` | die 303 Urteile. **Einzige Wahrheitsquelle.** Wird von allen Skripten nur gelesen |
 | `docs/normdaten/weiterarbeit.md` | dieses Papier |
 | `data/normdaten.json` | das Destillat für die Karte, erzeugt — nicht von Hand ändern |
-| `scripts/normdaten_*.py` | die sieben Skripte, `normdaten_pruefbogen.html` als Vorlage |
+| `scripts/normdaten_*.py` | die acht Skripte (`normdaten_kandidaten.py` als Vorstufe), `normdaten_pruefbogen.html` als Vorlage |
 
 **Git-ignoriert, jederzeit neu holbar** (zusammen rund 1,6 MB): die vier
 Zwischenspeicher (`gnd-`, `wikidata-`, `wikipedia-`, `pm20-wuppertal.json`),

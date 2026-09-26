@@ -63,6 +63,7 @@ Die Arbeit ist am 3.8.2026 aus Kapazitätsgründen zurückgestellt worden.
 dieser Reihenfolge:
 
 ```bash
+python3 scripts/normdaten_kandidaten.py  # Vorstufe: Stichprobe, machbarkeit-unternehmen/-begriffe.md
 python3 scripts/normdaten_bestand.py     # GND-Bestand mit Wuppertaler Ortsbezug
 python3 scripts/normdaten_wikidata.py    # Wikidata, Ortsfilter + Typfilter
 python3 scripts/normdaten_pm20.py        # Pressearchiv PM20 der ZBW
@@ -91,6 +92,8 @@ GND-Übergangsregel K11, ICA Records in Contexts (`isOrWasSubordinateTo`) und
 Wikidata (`P749` gegen `P199`) übereinstimmend. Betrifft elf Nachweise bei
 sieben Betrieben (I.G. Farben Werk Elberfeld, Gutehoffnungshütte, Krupp,
 Trierer Walzwerk, Wicküler/Küpper, Rheinisch-Westfälische Kalkwerke).
+In `urteile.json` steht dafür auch `nachfolger`; `normdaten_uebernehmen.py`
+bildet es auf `gehoertZu` ab.
 
 Was offen blieb — die 14 ungeklärten Urteile, die unbestätigte PM20-Lizenz,
 die bekannten Grenzen der fünf Verfahren und die Fallstricke beim
@@ -169,7 +172,7 @@ gegeben haben kann. Ergebnis: das Feld `ruestungsgueter` bei 117 Unternehmen,
 in der Seitenleiste der aufklappbare Block „Nachgewiesene Rüstungsproduktion“.
 
 **`data/unternehmen.csv`** — flache Tabelle für die Auswertung außerhalb der Karte,
-eine Zeile je (Standort, Zählung), derzeit 1771 Zeilen; UTF-8 mit BOM und Semikolon,
+eine Zeile je (Standort, Zählung), derzeit 1772 Zeilen ohne Kopfzeile; UTF-8 mit BOM und Semikolon,
 damit Tabellenprogramme Umlaute und Kommata im Text richtig lesen. Unternehmen
 ohne Zählung erscheinen mit einer Zeile und leeren Zählfeldern. **Die Zählungen
 stehen nur an `standortNr` 1** — Speer trennt sie nicht nach Standorten; wer
@@ -223,7 +226,7 @@ eigenes `let companies = {}` an, bevor sie `daten.js` einbindet.
 - `markerGroupByNr` — `nr → [L.circleMarker, ...]` (enables multi-location highlighting)
 - `filters` — `{industriezweig[], zaArt[], geschlecht, stadtteil[], mindestzahl, suche}` (AND-combined).
   Im Industriezweig-Filter stehen 27 Einzelzweige plus der Sentinel `OHNE_ANGABE_WERT`
-  („ohne Angabe"), den `companyMatchesFilters()` zu `"xxx"` + `"unbekannt"` auflöst (30 Betriebe)
+  („ohne Angabe"), den `companyMatchesFilters()` zu `"xxx"` + `"unbekannt"` auflöst (39 Betriebe)
 - `currentDate` — ISO string from timeline slider
 - `zaehlmodus` — `"fortgeschrieben"` (Voreinstellung, bisheriges Verhalten) oder
   `"stichtag"`. Umgeschaltet über zwei Knöpfe im Zeitregler (`#timeline-mode`),
@@ -246,8 +249,8 @@ eigenes `let companies = {}` an, bevor sie `daten.js` einbindet.
   wird nicht skaliert (Übersicht ist ohnehin dicht), und der Deckel verhindert,
   dass der größte Punkt bei Zoomstufe 19 auf 82px wächst. Die Legendenkreise
   sind fest und zeigen das Verhältnis, nicht die Pixelgröße bei aktuellem Zoom
-- **Zählungen ohne Datum** (`undatierteSumme()`, `undatierteZeile()`): 40 Zählungen
-  bei 28 Betrieben tragen kein `datumVon` — zusammen 450 Menschen. `recordGiltAm()`
+- **Zählungen ohne Datum** (`undatierteSumme()`, `undatierteZeile()`): 42 Zählungen
+  bei 29 Betrieben tragen kein `datumVon` — zusammen 497 Menschen. `recordGiltAm()`
   liefert für sie immer `false`, sie zählen also in **keiner** der beiden Lesarten
   und fließen nicht in die Punktgröße ein. Bei 22 dieser Betriebe ist es die
   einzige überlieferte Zahl; ihr Punkt bleibt der kleinste und ist von einem
@@ -284,9 +287,10 @@ eigenes `let companies = {}` an, bevor sie `daten.js` einbindet.
   Suchbegriff stehen. Genutzt vom Knopf „Zurücksetzen" (mit `true`) und vom
   Knopf in der Leermeldung (mit `false`)
 - Der **Zwangsarbeiter-Block** in `buildList()` erscheint für jedes Unternehmen,
-  auch ohne Zählungen: 23 Betriebe stehen bei Speer, ohne dass eine Zahl
-  überliefert wäre — die Lücke wird benannt („keine Zählung überliefert"), nicht
-  durch das Fehlen des Blocks ausgedrückt. Der Knopf zum Quellenfenster sitzt
+  auch ohne Zählungen: 24 Betriebe stehen bei Speer ganz ohne Meldung, bei 165
+  weiteren nennt keine Meldung eine Zahl — die Lücke wird benannt („keine Zählung
+  überliefert“ bzw. „ohne Zahlenangabe“), nicht durch das Fehlen des Blocks
+  ausgedrückt. Der Knopf zum Quellenfenster sitzt
   **im** Block bei der Seitenzahl, nicht mehr darunter: so ist der Speer-Text
   auch beim Aufklappen der Zählungen sichtbar und der zugeklappte Eintrag bleibt
   aufgeräumt. Alle 431 Unternehmen haben einen Quellentext
@@ -394,8 +398,8 @@ Feature properties:
 | `standortNr` | int | 1, 2, or 3 |
 | `standortNrList` | int[] | All StandortNr values for this company |
 | `speerText` | string | Historical SPEER inspection text |
-| `verortung` | string | `hausgenau` (277) / `strassengenau` (144) / `ungefaehr` (2) / `ohne` (8) — abgeleitet aus `class`/`type` der Nominatim-Antwort, sofern `korrekturen.json` die Stufe nicht selbst setzt |
-| `verortungHinweis` | string | Klartext, wie ein korrigierter Punkt zustande kam, z. B. „über die Nachbarnummer 143 verortet". Nur aus `data/korrekturen.json` (im `geometrie`-Eintrag), sonst `null`. Ersetzt in der Seitenleiste den pauschalen Text zur Stufe. Derzeit 34 Einträge |
+| `verortung` | string | `hausgenau` (279) / `strassengenau` (145) / `ungefaehr` (2) / `ohne` (19) — abgeleitet aus `class`/`type` der Nominatim-Antwort, sofern `korrekturen.json` die Stufe nicht selbst setzt |
+| `verortungHinweis` | string | Klartext, wie ein korrigierter Punkt zustande kam, z. B. „über die Nachbarnummer 143 verortet". Nur aus `data/korrekturen.json` (im `geometrie`-Eintrag), sonst `null`. Ersetzt in der Seitenleiste den pauschalen Text zur Stufe. Derzeit 36 Einträge |
 | `adresseHeute` | string | heutige Adresse bei **belegter** Umbenennung; kommt ausschließlich aus `data/korrekturen.json` (`"feld": "adresseHeute"`), wird nicht abgeleitet. Derzeit genau ein Eintrag: Nr. 156 |
 | `speerSeite` | string | Seite bei Speer 2003, z. B. `"514"` oder `"514–515"` |
 | `ruestungsgueter` | array | `[{produkt, quelle, seite, speerName}, ...]` aus `data/ruestungsgueter.csv`; leer, wenn Speer 18.2 den Betrieb nicht nennt |
