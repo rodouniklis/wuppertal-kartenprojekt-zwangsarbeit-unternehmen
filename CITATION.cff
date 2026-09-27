@@ -11,6 +11,9 @@ authors:
     given-names: Christos
     affiliation: Bergische Universität Wuppertal
 license: CC-BY-4.0
+doi: "10.5281/zenodo.22998019"
+version: "1.0"
+date-released: "2026-09-27"
 repository-code: "https://github.com/rodouc6/wuppertal-kartenprojekt-zwangsarbeit-unternehmen"
 url: "https://rodouc6.github.io/wuppertal-kartenprojekt-zwangsarbeit-unternehmen/"
 keywords:

@@ -5,7 +5,7 @@ Zwangsarbeiterinnen und Zwangsarbeiter beschäftigten, und der Datensatz dahinte
 
 **Zur Karte: <https://rodouc6.github.io/wuppertal-kartenprojekt-zwangsarbeit-unternehmen/>**
 
-<!-- DOI-Badge folgt nach der Veröffentlichung auf Zenodo -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22998019.svg)](https://doi.org/10.5281/zenodo.22998019)
 
 > **English abstract.** This project maps 431 companies in Wuppertal (Germany)
 > that employed forced labourers during the Second World War. The data derive
@@ -60,10 +60,9 @@ Betrieb neu gemeldet wird.
 > in der CSV deshalb nur beim ersten Standort. Wer über die GeoJSON-Punkte
 > summiert, zählt sie mehrfach.
 
-Ein zitierfähiger Datensatz mit DOI erscheint auf Zenodo. Er enthält alle
+Der zitierfähige Datensatz liegt auf Zenodo: <https://doi.org/10.5281/zenodo.22998019>. Er enthält alle
 Dateien der Tabelle oben, aber nicht die wörtlichen Katalogtexte aus Speer
 (2003), für die keine offene Lizenz vorliegt.
-<!-- Link und DOI nach der Veröffentlichung ergänzen -->
 
 ## Von der Druckseite zur Karte
 
@@ -146,14 +145,14 @@ Die technische Dokumentation für die Weiterarbeit steht in
 ## Zitieren, Lizenz, Kontakt
 
 **Zitieren:** Rodouniklis, Christos: Zwangsarbeit in Wuppertaler Unternehmen
-1939–1945. Georeferenzierter Datensatz nach Speer (2003). <!-- Version, Jahr und DOI nach der Veröffentlichung ergänzen -->
+1939–1945. Georeferenzierter Datensatz nach Speer (2003), Version 1.0,
+Zenodo 2026. <https://doi.org/10.5281/zenodo.22998019>
 
 **Lizenz:** Der Code steht unter der MIT-Lizenz, die eigenen Daten und ihre
 Erschließung unter CC BY 4.0. Ausgenommen sind die wörtlich wiedergegebenen
 Texte aus Speer 2003 (Feld `speerText`, `data/ruestungsgueter.csv`); die Rechte
 daran liegen beim Autor bzw. Verlag. Näheres in `LICENSE` und
 `LICENSE-DATEN.md`.
-<!-- beide Dateien entstehen in Teilprojekt 4 -->
 
 **Quelle:** Speer, Florian: Ausländer im „Arbeitseinsatz“ in Wuppertal.
 Zivile Arbeitskräfte, Zwangsarbeiter und Kriegsgefangene im Zweiten Weltkrieg,
