@@ -265,7 +265,7 @@ function undatierteZaehlungen(company) {
    aber undatierte Zaehlungen, und schliesslich die Luecke selbst.
 
    Die Aufschluesselung ist der Grund fuer die ganze Umstellung: bei den
-   grossen Betrieben stellen dienstverpflichtete Deutsche die Mehrheit
+   grossen Betrieben stellen Deutsche (vermutlich dienstverpflichtet) die Mehrheit
    (Vorwerk 821 von 1.362). Auf der Karte faengt der ZA-Art-Filter das auf,
    auf einer Beispielkarte gibt es keinen Filter -- dort stuende sonst
    "1.362 Zwangsarbeiter". */

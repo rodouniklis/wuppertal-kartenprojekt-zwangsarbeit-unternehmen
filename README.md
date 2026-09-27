@@ -37,7 +37,7 @@ erschlossen:
 - **1.734 Meldungen**, davon 1.291 mit Zahlenangabe
 - **34 Bezeichnungen** für die gemeldeten Gruppen, so wie die Quelle sie führt,
   von „Ostarbeiter“ über „Westarbeiter“ bis „italienische Militärinternierte“;
-  darunter auch dienstverpflichtete Deutsche
+  darunter auch Deutsche, vermutlich dienstverpflichtete
 
 Auf der Karte lässt sich jeder Stichtag einzeln aufrufen. Zwei Lesarten stehen
 zur Wahl: **Stichtag** zeigt nur, was an genau diesem Tag gemeldet wurde;

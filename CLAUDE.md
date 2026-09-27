@@ -410,7 +410,7 @@ Jede Karte nennt **keine Unternehmensnummer** (die Nummer steht weiter im Link
 `map.html?nr=…`) und **schlüsselt die Zahl auf**: `hoechststandMitZeitpunkt()`
 liefert Wert und Zeitpunkt, `aufschluesselung()` die dazu laufenden Meldungen,
 absteigend nach Zahl. Das ist der eigentliche Grund für die Umstellung — bei den
-großen Betrieben stellen dienstverpflichtete Deutsche die Mehrheit (Vorwerk 821
+großen Betrieben stellen Deutsche (vermutlich dienstverpflichtet) die Mehrheit (Vorwerk 821
 von 1.362), und auf einer Beispielkarte gibt es keinen ZA-Art-Filter, der das
 auffängt. Vier Fälle: ein einziger Posten (die Art wandert in die erste Zeile,
 Nr. 58), mehrere Posten (Summe oben, Aufschlüsselung darunter), kein datierter
