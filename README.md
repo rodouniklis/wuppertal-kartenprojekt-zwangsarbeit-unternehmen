@@ -146,7 +146,7 @@ Die technische Dokumentation für die Weiterarbeit steht in
 ## Zitieren, Lizenz, Kontakt
 
 **Zitieren:** Rodouniklis, Christos: Zwangsarbeit in Wuppertaler Unternehmen
-1939–1945. <!-- Version, Jahr und DOI nach der Veröffentlichung ergänzen -->
+1939–1945. Georeferenzierter Datensatz nach Speer (2003). <!-- Version, Jahr und DOI nach der Veröffentlichung ergänzen -->
 
 **Lizenz:** Der Code steht unter der MIT-Lizenz, die eigenen Daten und ihre
 Erschließung unter CC BY 4.0. Ausgenommen sind die wörtlich wiedergegebenen

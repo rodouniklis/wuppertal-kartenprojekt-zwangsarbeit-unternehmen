@@ -1,4 +1,4 @@
-# Zwangsarbeit in Wuppertaler Unternehmen 1939–1945 — Datensatz
+# Zwangsarbeit in Wuppertaler Unternehmen 1939–1945. Georeferenzierter Datensatz nach Speer (2003)
 
 Version $version, Stand $datum · DOI: $doi
 
@@ -99,4 +99,5 @@ Datum. 166 Standorte sind nicht hausgenau verortet.
 ## Zitieren
 
 Rodouniklis, Christos ($datum): Zwangsarbeit in Wuppertaler Unternehmen
-1939–1945. Datensatz, Version $version. Zenodo. $doi
+1939–1945. Georeferenzierter Datensatz nach Speer (2003), Version $version.
+Zenodo. $doi

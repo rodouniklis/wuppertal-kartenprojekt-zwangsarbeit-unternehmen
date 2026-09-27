@@ -269,7 +269,7 @@ def datapackage(version, datum, doi, dateien):
     dp = {
         "profile": "data-package",
         "name": "zwangsarbeit-wuppertal-unternehmen",
-        "title": "Zwangsarbeit in Wuppertaler Unternehmen 1939–1945",
+        "title": "Zwangsarbeit in Wuppertaler Unternehmen 1939–1945. Georeferenzierter Datensatz nach Speer (2003)",
         "version": version,
         "created": datum,
         "licenses": [{"name": "CC-BY-4.0", "title": "Creative Commons Attribution 4.0",
