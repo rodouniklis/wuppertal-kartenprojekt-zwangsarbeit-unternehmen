@@ -5,7 +5,7 @@ Baut das Datenpaket fuer Zenodo -- ohne die Texte aus Speer 2003.
 Fuer die Katalogtexte gibt es keine Zustimmung von Autor oder Verlag; sie
 stehen deshalb nicht unter der offenen Lizenz des Datensatzes. Das Paket
 enthaelt die eigenen Daten: Zaehlungen, Standorte, Koordinaten, Verortung,
-Korrekturen und Normdaten-Zuordnungen, dazu datapackage.json und LIESMICH.md.
+Korrekturen und Normdaten-Zuordnungen, dazu datapackage.json und README.md.
 
 Am Ende prueft das Skript das Paket selbst auf Speer-Text: Textstuecke aus
 den speerText-Feldern und der Ruestungstabelle duerfen in keiner Datei
@@ -95,7 +95,7 @@ _ZITAT = re.compile(r'"[^"]{8,}"|\'[^\']{8,}\'')
 PAKET_HINWEIS = ("Berichtigungen an den Ausgangsdaten des Projekts, je Unternehmensnummer. "
                  "feld nennt die berichtigte Angabe, alt den vorgefundenen und neu den "
                  "berichtigten Wert, grund die Begruendung. Woertliche Zitate aus dem "
-                 "Katalog bei Speer (2003) sind ausgelassen. Siehe LIESMICH.md.")
+                 "Katalog bei Speer (2003) sind ausgelassen. Siehe README.md.")
 
 FENSTER = 30
 
@@ -327,8 +327,11 @@ def baue(version, ziel, datum, doi=None):
 
     werte = {"version": version, "datum": datum,
              "doi": f"https://doi.org/{doi}" if doi else "(DOI folgt)"}
-    for name in ("LIESMICH.md", "zenodo-metadaten.md"):
-        with open(os.path.join(VORLAGEN, name), encoding="utf-8") as f:
+    # Die Vorlage der Paket-README heisst anders, damit GitHub sie in
+    # docs/zenodo/ nicht als README dieses Ordners anzeigt.
+    for name, vorlage in (("README.md", "README-paket.md"),
+                          ("zenodo-metadaten.md", "zenodo-metadaten.md")):
+        with open(os.path.join(VORLAGEN, vorlage), encoding="utf-8") as f:
             text = Template(f.read()).substitute(werte)
         with open(os.path.join(ziel, name), "w", encoding="utf-8") as f:
             f.write(text)

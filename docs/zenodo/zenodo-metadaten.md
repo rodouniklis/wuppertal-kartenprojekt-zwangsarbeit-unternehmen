@@ -9,7 +9,7 @@ Diese Datei wird **nicht** hochgeladen. Sie hält fest, was in welches Feld geh�
 2. Unter „Digital Object Identifier“ die Frage „Do you already have a DOI?“ mit
    **Nein** beantworten und **„Get a DOI now!“** wählen. Die reservierte DOI
    notieren.
-3. Das Paket mit dieser DOI neu bauen, damit sie in `LIESMICH.md` steht:
+3. Das Paket mit dieser DOI neu bauen, damit sie in `README.md` steht:
    `python3 scripts/baue_zenodo_paket.py --version $version --doi <DOI>`
 4. Alle Dateien aus dem Paketordner **außer dieser** hochladen.
 5. Die Felder unten übernehmen, den Entwurf speichern und gemeinsam
@@ -43,7 +43,7 @@ Zahlenangabe, dazu Koordinaten mit ausgewiesener Genauigkeit und geprüfte
 Verweise auf GND, Wikidata, Wikipedia und das Pressearchiv PM20. Grundlage ist
 der Katalog bei Speer (2003), der aus der gedruckten Fassung erschlossen und
 strukturiert wurde. Die Katalogtexte selbst sind nicht enthalten. Die Datei
-LIESMICH.md beschreibt Aufbau, Spalten und Grenzen des Datensatzes.
+README.md beschreibt Aufbau, Spalten und Grenzen des Datensatzes.
 
 *English:* This dataset lists 431 companies in Wuppertal (Germany) at 445
 locations that Speer (2003) records as workplaces of forced labourers during

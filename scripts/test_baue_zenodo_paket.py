@@ -162,7 +162,7 @@ class Paket(unittest.TestCase):
     def test_paket_vollstaendig_und_sauber(self):
         self.assertEqual(bz.baue("9.9", self.ziel, "2026-09-26"), 0)
         namen = sorted(os.listdir(self.ziel))
-        self.assertEqual(namen, ["LIESMICH.md", "datapackage.json", "korrekturen.json",
+        self.assertEqual(namen, ["README.md", "datapackage.json", "korrekturen.json",
                                  "normdaten.json", "unternehmen.csv", "unternehmen.geojson",
                                  "zenodo-metadaten.md"])
         with open(os.path.join(self.ziel, "unternehmen.geojson"), encoding="utf-8") as f:
@@ -176,7 +176,7 @@ class Paket(unittest.TestCase):
         for res in dp["resources"]:
             with open(os.path.join(self.ziel, res["path"]), "rb") as f:
                 self.assertEqual(res["hash"], "sha256:" + hashlib.sha256(f.read()).hexdigest(), res["path"])
-        with open(os.path.join(self.ziel, "LIESMICH.md"), encoding="utf-8") as f:
+        with open(os.path.join(self.ziel, "README.md"), encoding="utf-8") as f:
             liesmich = f.read()
         self.assertIn("Version 9.9", liesmich)
         self.assertIn("(DOI folgt)", liesmich)
@@ -184,7 +184,7 @@ class Paket(unittest.TestCase):
 
     def test_doi_wird_eingesetzt(self):
         self.assertEqual(bz.baue("9.9", self.ziel, "2026-09-26", doi="10.5281/zenodo.1"), 0)
-        with open(os.path.join(self.ziel, "LIESMICH.md"), encoding="utf-8") as f:
+        with open(os.path.join(self.ziel, "README.md"), encoding="utf-8") as f:
             self.assertIn("https://doi.org/10.5281/zenodo.1", f.read())
 
     def test_zweiter_lauf_raeumt_auf(self):

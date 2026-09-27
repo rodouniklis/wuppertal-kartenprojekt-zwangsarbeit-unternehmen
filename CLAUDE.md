@@ -140,7 +140,7 @@ ersetzt `korrekturen_ohne_speer()` durch „[Katalogzitat ausgelassen]“; ihr
 Katalogtext fällt so auf, auch wenn niemand daran denkt, es auszuschließen:
 Auf diese Weise wurden am 26.9.2026 `anm` und 21 Zitate in Begründungen gefunden.
 
-Begleittexte: `docs/zenodo/LIESMICH.md` (geht ins Paket) und
+Begleittexte: `docs/zenodo/README-paket.md` (geht als `README.md` ins Paket) und
 `docs/zenodo/zenodo-metadaten.md` (Vorlage für die Eingabemaske, wird nicht
 hochgeladen); Platzhalter `$version`, `$datum`, `$doi`. Die Zahlen darin sind
 von Hand eingesetzt und bei einer neuen Version nachzurechnen. Hochgeladen
