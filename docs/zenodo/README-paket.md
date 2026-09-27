@@ -50,12 +50,15 @@ Meldungsfeldern, damit sie nicht verloren gehen.
 > die vollständige Liste `records` — dort über Unternehmen (`nr`), nicht über
 > Punkte summieren.
 >
-> **Nicht alle Gemeldeten waren Zwangsarbeitende.** Die Meldungen nennen auch
-> dienstverpflichtete Deutsche (`zwangsarbeiterart` = `Deutsche`): 267 Zeilen,
-> zusammen rund die Hälfte aller Werte in `gesamt`. Dazu kommen Sammel- und
-> Negativangaben wie „Deutsche und Ausländer“ oder „keine Kriegsgefangene“.
-> Und eine Meldung gilt einem Stichtag; wer über mehrere Stichtage summiert,
-> zählt dieselben Menschen mehrfach.
+> **Gruppen bewusst auswählen.** Die Meldungen nennen je Stichtag mehrere
+> Gruppen nebeneinander, so wie die Quelle sie führt (`zwangsarbeiterart`).
+> Darunter sind auch Deutsche (267 Zeilen, rund die Hälfte aller Werte in
+> `gesamt`) sowie Sammel- und Negativangaben wie „Deutsche und Ausländer“ oder
+> „keine Kriegsgefangene“. Wer Zahlen zusammenfasst, sollte die Gruppen
+> deshalb gezielt auswählen.
+>
+> **Nicht über Stichtage summieren.** Eine Meldung gilt einem Stichtag; wer
+> über mehrere Stichtage summiert, zählt dieselben Menschen mehrfach.
 
 ## Spalten und ihre Bedeutung
 
