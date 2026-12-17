@@ -3,7 +3,7 @@
 Version $version, Stand $datum · DOI: $doi
 
 Christos Rodouniklis, Bergische Universität Wuppertal ·
-Lizenz: CC BY 4.0 · Karte: https://rodouc6.github.io/wuppertal-kartenprojekt-zwangsarbeit-unternehmen/
+Lizenz: CC BY 4.0 · Karte: https://rodouniklis.github.io/wuppertal-kartenprojekt-zwangsarbeit-unternehmen/
 
 ## Inhalt
 

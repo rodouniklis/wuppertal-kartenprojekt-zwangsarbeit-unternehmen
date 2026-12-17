@@ -29,8 +29,8 @@ Diese Datei wird **nicht** hochgeladen. Sie hält fest, was in welches Feld geh�
 - **Version:** $version
 - **Publisher:** Zenodo
 - **Related works:**
-  - *Is supplement to* — URL — https://rodouc6.github.io/wuppertal-kartenprojekt-zwangsarbeit-unternehmen/
-  - *Is supplement to* — URL — https://github.com/rodouc6/wuppertal-kartenprojekt-zwangsarbeit-unternehmen
+  - *Is supplement to* — URL — https://rodouniklis.github.io/wuppertal-kartenprojekt-zwangsarbeit-unternehmen/
+  - *Is supplement to* — URL — https://github.com/rodouniklis/wuppertal-kartenprojekt-zwangsarbeit-unternehmen
 - **References:** Speer, Florian: Ausländer im „Arbeitseinsatz“ in Wuppertal. Zivile Arbeitskräfte, Zwangsarbeiter und Kriegsgefangene im Zweiten Weltkrieg, Wuppertal 2003.
 
 ## Description

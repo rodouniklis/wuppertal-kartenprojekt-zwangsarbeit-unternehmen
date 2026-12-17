@@ -3,7 +3,7 @@
 Eine interaktive Karte der Wuppertaler Unternehmen, die im Zweiten Weltkrieg
 Zwangsarbeiterinnen und Zwangsarbeiter beschäftigten, und der Datensatz dahinter.
 
-**Zur Karte: <https://rodouc6.github.io/wuppertal-kartenprojekt-zwangsarbeit-unternehmen/>**
+**Zur Karte: <https://rodouniklis.github.io/wuppertal-kartenprojekt-zwangsarbeit-unternehmen/>**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22998019.svg)](https://doi.org/10.5281/zenodo.22998019)
 
@@ -159,4 +159,4 @@ Zivile Arbeitskräfte, Zwangsarbeiter und Kriegsgefangene im Zweiten Weltkrieg,
 Wuppertal 2003.
 
 **Kontakt:** Christos Rodouniklis, Master-Student, Bergische Universität Wuppertal, siehe
-[Impressum](https://rodouc6.github.io/wuppertal-kartenprojekt-zwangsarbeit-unternehmen/impressum.html).
+[Impressum](https://rodouniklis.github.io/wuppertal-kartenprojekt-zwangsarbeit-unternehmen/impressum.html).

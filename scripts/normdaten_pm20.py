@@ -43,7 +43,7 @@ from normdaten_bestand import aehnlichkeit, normalisiere  # noqa: E402
 AUSGABE = WURZEL / "docs" / "normdaten"
 ENDPUNKT = "https://zbw.eu/beta/sparql/pm20/query"
 UA = ("WuppertalZwangsarbeitKarte/0.1 "
-      "(https://github.com/rodouc6/wuppertal-kartenprojekt-zwangsarbeit-unternehmen)")
+      "(https://github.com/rodouniklis/wuppertal-kartenprojekt-zwangsarbeit-unternehmen)")
 
 # Speer schreibt die Stadtteilnamen, PM20 fuehrt meist "Wuppertal" -- beide
 # Schreibweisen muessen in den Filter, sonst fehlen die Altbestaende, die

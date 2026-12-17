@@ -34,7 +34,7 @@ AUSGABE = WURZEL / "docs" / "normdaten"
 SPEICHER = AUSGABE / "wikidata-wuppertal.json"
 ENDPUNKT = "https://query.wikidata.org/sparql"
 UA = ("WuppertalZwangsarbeitKarte/0.1 "
-      "(https://github.com/rodouc6/wuppertal-kartenprojekt-zwangsarbeit-unternehmen)")
+      "(https://github.com/rodouniklis/wuppertal-kartenprojekt-zwangsarbeit-unternehmen)")
 
 # Wuppertal und die 1929 eingemeindeten Vorgaengerstaedte. Q1719 ist NICHT
 # Wuppertal, sondern Balanga auf den Philippinen -- ein geratener Bezeichner

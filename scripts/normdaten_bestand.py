@@ -31,7 +31,7 @@ WURZEL = Path(__file__).resolve().parent.parent
 AUSGABE = WURZEL / "docs" / "normdaten"
 SPEICHER = AUSGABE / "gnd-wuppertal.json"
 UA = ("WuppertalZwangsarbeitKarte/0.1 "
-      "(https://github.com/rodouc6/wuppertal-kartenprojekt-zwangsarbeit-unternehmen)")
+      "(https://github.com/rodouniklis/wuppertal-kartenprojekt-zwangsarbeit-unternehmen)")
 
 # Die Stadt entstand 1929 aus diesen Orten; Speer schreibt durchweg die
 # Stadtteilnamen, die GND fuehrt beides nebeneinander.

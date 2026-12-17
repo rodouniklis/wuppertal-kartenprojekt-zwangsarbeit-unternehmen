@@ -45,7 +45,7 @@ WP = "https://de.wikipedia.org/w/api.php"
 WD = "https://www.wikidata.org/w/api.php"
 SPARQL = "https://query.wikidata.org/sparql"
 UA = ("WuppertalZwangsarbeitKarte/0.1 "
-      "(https://github.com/rodouc6/wuppertal-kartenprojekt-zwangsarbeit-unternehmen)")
+      "(https://github.com/rodouniklis/wuppertal-kartenprojekt-zwangsarbeit-unternehmen)")
 
 WURZELKATEGORIE = "Kategorie:Unternehmen (Wuppertal)"
 SCHWELLE = 0.72

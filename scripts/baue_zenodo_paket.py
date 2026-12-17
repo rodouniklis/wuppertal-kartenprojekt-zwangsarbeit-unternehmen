@@ -276,7 +276,7 @@ def datapackage(version, datum, doi, dateien):
                       "path": "https://creativecommons.org/licenses/by/4.0/"}],
         "contributors": [{"title": "Christos Rodouniklis", "role": "author",
                           "organization": "Bergische Universität Wuppertal"}],
-        "homepage": "https://rodouc6.github.io/wuppertal-kartenprojekt-zwangsarbeit-unternehmen/",
+        "homepage": "https://rodouniklis.github.io/wuppertal-kartenprojekt-zwangsarbeit-unternehmen/",
         "sources": QUELLEN,
         "resources": resources,
     }

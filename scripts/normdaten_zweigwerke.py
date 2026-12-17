@@ -47,7 +47,7 @@ from normdaten_bestand import aehnlichkeit, normalisiere  # noqa: E402
 AUSGABE = WURZEL / "docs" / "normdaten"
 ZIEL = AUSGABE / "zweigwerke-kandidaten.json"
 UA = ("WuppertalZwangsarbeitKarte/0.1 "
-      "(https://github.com/rodouc6/wuppertal-kartenprojekt-zwangsarbeit-unternehmen)")
+      "(https://github.com/rodouniklis/wuppertal-kartenprojekt-zwangsarbeit-unternehmen)")
 SCHWELLE = 0.72
 
 # Handgeschriebene, nachpruefbare Liste: Nr. -> Name des Mutterhauses.

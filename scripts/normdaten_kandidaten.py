@@ -31,7 +31,7 @@ from pathlib import Path
 WURZEL = Path(__file__).resolve().parent.parent
 AUSGABE = WURZEL / "docs" / "normdaten"
 UA = ("WuppertalZwangsarbeitKarte/0.1 "
-      "(https://github.com/rodouc6/wuppertal-kartenprojekt-zwangsarbeit-unternehmen)")
+      "(https://github.com/rodouniklis/wuppertal-kartenprojekt-zwangsarbeit-unternehmen)")
 
 # Rechtsformen und Werkszusaetze, die eine Namenssuche verstellen. Die
 # Reihenfolge zaehlt: laengere Formen zuerst, sonst bleibt von
